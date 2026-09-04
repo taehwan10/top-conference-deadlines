@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Systems Conference Deadlines - KST</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+        color: #222;
+    }
+
+    h1 {
+        margin-bottom: 5px;
+    }
+
+    .description {
+        color: #666;
+        margin-bottom: 25px;
+    }
+
+    .updated {
+        margin-bottom: 25px;
+        font-size: 14px;
+        color: #777;
+    }
+
+    .next-box {
+        border: 2px solid #333;
+        padding: 18px;
+        margin-bottom: 30px;
+    }
+
+    .next-box-title {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 5px;
+    }
+
+    #next-conference {
+        font-size: 23px;
+        font-weight: bold;
+    }
+
+    #next-deadline {
+        margin-top: 7px;
+        font-size: 18px;
+    }
+
+    #next-countdown {
+        margin-top: 7px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #c0392b;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 35px;
+    }
+
+    th,
+    td {
+        border: 1px solid #bbb;
+        padding: 12px 10px;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    th {
+        background: #eee;
+    }
+
+    tr.upcoming {
+        background: #f4fff4;
+    }
+
+    tr.closed {
+        background: #f5f5f5;
+        color: #777;
+    }
+
+    tr.tba {
+        background: #fffbea;
+    }
+
+    .conference {
+        font-size: 18px;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .organization {
+        font-size: 13px;
+        color: #666;
+        margin-top: 4px;
+    }
+
+    .deadline-main {
+        font-weight: bold;
+    }
+
+    .deadline-original {
+        font-size: 12px;
+        color: #777;
+        margin-top: 4px;
+    }
+
+    .status {
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .status-upcoming {
+        color: green;
+    }
+
+    .status-closed {
+        color: #888;
+    }
+
+    .status-tba {
+        color: #b36b00;
+    }
+
+    .countdown {
+        white-space: nowrap;
+        font-weight: bold;
+    }
+
+    a {
+        color: #0066cc;
+    }
+
+    .notice {
+        border: 1px solid #ccc;
+        background: #fafafa;
+        padding: 15px;
+        line-height: 1.7;
+        margin-top: 20px;
+    }
+
+    .filter-buttons {
+        margin-bottom: 15px;
+    }
+
+    .filter-buttons button {
+        padding: 8px 14px;
+        margin-right: 5px;
+        cursor: pointer;
+        border: 1px solid #aaa;
+        background: white;
+    }
+
+    .filter-buttons button.active {
+        background: #333;
+        color: white;
+    }
+
+    @media (max-width: 800px) {
+        body {
+            margin-top: 20px;
+        }
+
+        table {
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            padding: 8px 5px;
+        }
+
+        .conference {
+            font-size: 15px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Systems Conference Deadlines</h1>
+
+<div class="description">
+    OSDI / SOSP / ATC / FAST / EuroSys 논문 제출 마감시간을
+    <strong>한국시간(KST, UTC+9)</strong> 기준으로 정리합니다.
+</div>
+
+<div class="updated">
+    공식 CFP 확인 기준: 2026-09-04
+</div>
+
+
+<!-- ========================================================= -->
+<!-- 가장 가까운 마감 -->
+<!-- ========================================================= -->
+
+<div class="next-box">
+
+    <div class="next-box-title">
+        가장 가까운 제출 마감
+    </div>
+
+    <div id="next-conference">
+        계산 중...
+    </div>
+
+    <div id="next-deadline"></div>
+
+    <div id="next-countdown"></div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- 필터 -->
+<!-- ========================================================= -->
+
+<div class="filter-buttons">
+
+    <button
+        class="filter-btn active"
+        data-filter="all">
+        전체
+    </button>
+
+    <button
+        class="filter-btn"
+        data-filter="upcoming">
+        제출 예정
+    </button>
+
+    <button
+        class="filter-btn"
+        data-filter="tba">
+        일정 미공개
+    </button>
+
+    <button
+        class="filter-btn"
+        data-filter="closed">
+        지난 마감
+    </button>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- 메인 테이블 -->
+<!-- ========================================================= -->
+
+<table>
+
+<thead>
+<tr>
+    <th>Conference</th>
+    <th>구분</th>
+    <th>한국시간 (KST)</th>
+    <th>원래 Deadline</th>
+    <th>남은 시간</th>
+    <th>상태</th>
+    <th>공식 CFP</th>
+</tr>
+</thead>
+
+<tbody id="deadline-table">
+</tbody>
+
+</table>
+
+
+<div class="notice">
+
+    <strong>시간 변환 기준</strong><br>
+
+    AoE (Anywhere on Earth)는 UTC-12 기준입니다.<br>
+    따라서 <strong>23:59 AoE = 다음 날 20:59 KST</strong>입니다.
+    <br><br>
+
+    예:
+    September 15, 23:59 AoE
+    → September 16, 20:59 KST
+    <br><br>
+
+    ATC 2026의 공식 SIGOPS CFP는
+    <strong>June 10, 2026</strong>이라고만 명시하고
+    timezone을 명시하지 않았기 때문에,
+    정확하지 않은 KST 시각을 임의로 계산하지 않았습니다.
+    <br><br>
+
+    <strong>ATC는 2026년부터 ACM SIGOPS conference입니다.</strong>
+
+</div>
+
+
+<script>
+
+/*
+===============================================================
+데이터
+===============================================================
+
+deadline:
+    실제 KST 기준 ISO 날짜
+
+original:
+    공식 CFP에 적혀있는 deadline
+
+type:
+    upcoming = 앞으로 남은 deadline
+    closed   = 지난 deadline
+    tba      = 차기 CFP 미공개
+
+deadline이 null이면 countdown 계산하지 않음.
+*/
+
+
+const deadlines = [
+
+    /*
+    ===========================================================
+    FAST '27
+    USENIX
+
+    Official:
+    Fall submission:
+    September 15, 2026, 23:59 AoE
+
+    KST:
+    September 16, 2026, 20:59
+    ===========================================================
+    */
+
+    {
+        conference: "FAST '27",
+        organization: "USENIX",
+        cycle: "Fall - Paper",
+        kst: "2026-09-16 20:59",
+        original: "2026-09-15 23:59 AoE",
+        deadline: "2026-09-16T20:59:59+09:00",
+        type: "upcoming",
+        url:
+            "https://www.usenix.org/conference/fast27/call-for-papers"
+    },
+
+
+    /*
+    ===========================================================
+    EuroSys '27 Fall
+
+    Abstract:
+    Sep 17 AoE
+        -> Sep 18 20:59 KST
+
+    Full paper:
+    Sep 24 AoE
+        -> Sep 25 20:59 KST
+    ===========================================================
+    */
+
+    {
+        conference: "EuroSys '27",
+        organization: "ACM SIGOPS",
+        cycle: "Fall - Abstract",
+        kst: "2026-09-18 20:59",
+        original: "2026-09-17 AoE",
+        deadline: "2026-09-18T20:59:59+09:00",
+        type: "upcoming",
+        url:
+            "https://2027.eurosys.org/cfp.html"
+    },
+
+    {
+        conference: "EuroSys '27",
+        organization: "ACM SIGOPS",
+        cycle: "Fall - Full Paper",
+        kst: "2026-09-25 20:59",
+        original: "2026-09-24 AoE",
+        deadline: "2026-09-25T20:59:59+09:00",
+        type: "upcoming",
+        url:
+            "https://2027.eurosys.org/cfp.html"
+    },
+
+
+    /*
+    ===========================================================
+    OSDI '27
+
+    Official:
+    Abstract:
+        Dec 1, 2026 17:59 EST
+
+    Paper:
+        Dec 8, 2026 17:59 EST
+
+    EST = UTC-5
+    KST = UTC+9
+    차이 = +14 hours
+    ===========================================================
+    */
+
+    {
+        conference: "OSDI '27",
+        organization: "USENIX",
+        cycle: "Abstract",
+        kst: "2026-12-02 07:59",
+        original: "2026-12-01 17:59 EST",
+        deadline: "2026-12-02T07:59:00+09:00",
+        type: "upcoming",
+        note: "Preliminary CFP",
+        url:
+            "https://www.usenix.org/conference/osdi27/call-for-papers"
+    },
+
+    {
+        conference: "OSDI '27",
+        organization: "USENIX",
+        cycle: "Full Paper",
+        kst: "2026-12-09 07:59",
+        original: "2026-12-08 17:59 EST",
+        deadline: "2026-12-09T07:59:00+09:00",
+        type: "upcoming",
+        note: "Preliminary CFP",
+        url:
+            "https://www.usenix.org/conference/osdi27/call-for-papers"
+    },
+
+
+    /*
+    ===========================================================
+    SOSP '27
+
+    2026-09-04 현재 공식 CFP 미공개
+    ===========================================================
+    */
+
+    {
+        conference: "SOSP '27",
+        organization: "ACM SIGOPS",
+        cycle: "Abstract",
+        kst: "TBA",
+        original: "공식 CFP 미공개",
+        deadline: null,
+        type: "tba",
+        url:
+            "https://www.sigops.org/s/conferences/sosp/"
+    },
+
+    {
+        conference: "SOSP '27",
+        organization: "ACM SIGOPS",
+        cycle: "Full Paper",
+        kst: "TBA",
+        original: "공식 CFP 미공개",
+        deadline: null,
+        type: "tba",
+        url:
+            "https://www.sigops.org/s/conferences/sosp/"
+    },
+
+
+    /*
+    ===========================================================
+    ATC '27
+
+    2026-09-04 현재 공식 CFP 미공개
+
+    ATC는 2026년부터 ACM SIGOPS.
+    ===========================================================
+    */
+
+    {
+        conference: "ATC '27",
+        organization: "ACM SIGOPS",
+        cycle: "Submission",
+        kst: "TBA",
+        original: "공식 CFP 미공개",
+        deadline: null,
+        type: "tba",
+        url:
+            "https://sigops.org/"
+    },
+
+
+    /*
+    ===========================================================
+    ------------------- 지난 Deadline --------------------------
+    ===========================================================
+    */
+
+
+    /*
+    FAST '27 Spring
+    */
+
+    {
+        conference: "FAST '27",
+        organization: "USENIX",
+        cycle: "Spring - Paper",
+        kst: "2026-03-18 20:59",
+        original: "2026-03-17 23:59 AoE",
+        deadline: "2026-03-18T20:59:59+09:00",
+        type: "closed",
+        url:
+            "https://www.usenix.org/conference/fast27/call-for-papers"
+    },
+
+
+    /*
+    SOSP 2026
+
+    Abstract:
+    March 26 AoE
+      -> March 27 20:59 KST
+
+    Full:
+    April 1 AoE
+      -> April 2 20:59 KST
+    */
+
+    {
+        conference: "SOSP 2026",
+        organization: "ACM SIGOPS",
+        cycle: "Abstract",
+        kst: "2026-03-27 20:59",
+        original: "2026-03-26 AoE",
+        deadline: "2026-03-27T20:59:59+09:00",
+        type: "closed",
+        url:
+            "https://sigops.org/s/conferences/sosp/2026/cfp.html"
+    },
+
+    {
+        conference: "SOSP 2026",
+        organization: "ACM SIGOPS",
+        cycle: "Full Paper",
+        kst: "2026-04-02 20:59",
+        original: "2026-04-01 AoE",
+        deadline: "2026-04-02T20:59:59+09:00",
+        type: "closed",
+        url:
+            "https://sigops.org/s/conferences/sosp/2026/cfp.html"
+    },
+
+
+    /*
+    EuroSys '27 Spring
+    */
+
+    {
+        conference: "EuroSys '27",
+        organization: "ACM SIGOPS",
+        cycle: "Spring - Abstract",
+        kst: "2026-05-08 20:59",
+        original: "2026-05-07 AoE",
+        deadline: "2026-05-08T20:59:59+09:00",
+        type: "closed",
+        url:
+            "https://2027.eurosys.org/cfp.html"
+    },
+
+    {
+        conference: "EuroSys '27",
+        organization: "ACM SIGOPS",
+        cycle: "Spring - Full Paper",
+        kst: "2026-05-15 20:59",
+        original: "2026-05-14 AoE",
+        deadline: "2026-05-15T20:59:59+09:00",
+        type: "closed",
+        url:
+            "https://2027.eurosys.org/cfp.html"
+    },
+
+
+    /*
+    ===========================================================
+    ATC 2026
+
+    IMPORTANT:
+
+    ATC는 2026년부터 ACM SIGOPS.
+
+    공식 CFP:
+        Submission deadline:
+        June 10, 2026
+
+    공식 페이지에 timezone이 적혀 있지 않음.
+
+    따라서 정확하지 않은 KST 시각을 추측하지 않고
+    날짜만 표시한다.
+
+    또한 별도 abstract-registration deadline이 없음.
+
+    Extended Abstract + Full Paper를 동시에 제출.
+    ===========================================================
+    */
+
+    {
+        conference: "ATC 2026",
+        organization: "ACM SIGOPS",
+        cycle: "Extended Abstract + Paper",
+        kst: "2026-06-10 (시각 미명시)",
+        original: "2026-06-10 / timezone 미명시",
+        deadline: null,
+        type: "closed",
+        note:
+            "2026년부터 ACM SIGOPS / abstract registration 없음",
+        url:
+            "https://sigops.org/s/conferences/atc/2026/cfp.html"
+    }
+
+];
+
+
+
+/*
+===============================================================
+날짜 정렬
+===============================================================
+*/
+
+function sortDeadlines(data) {
+
+    const now = new Date();
+
+    const order = {
+        upcoming: 0,
+        tba: 1,
+        closed: 2
+    };
+
+    return [...data].sort((a, b) => {
+
+        if (order[a.type] !== order[b.type]) {
+            return order[a.type] - order[b.type];
+        }
+
+        if (
+            a.type === "upcoming" &&
+            a.deadline &&
+            b.deadline
+        ) {
+            return (
+                new Date(a.deadline) -
+                new Date(b.deadline)
+            );
+        }
+
+        if (
+            a.type === "closed" &&
+            a.deadline &&
+            b.deadline
+        ) {
+            return (
+                new Date(b.deadline) -
+                new Date(a.deadline)
+            );
+        }
+
+        return 0;
+    });
+
+}
+
+
+
+/*
+===============================================================
+남은 시간 계산
+===============================================================
+*/
+
+function getCountdown(deadline) {
+
+    if (!deadline) {
+        return "-";
+    }
+
+    const now =
+        new Date().getTime();
+
+    const target =
+        new Date(deadline).getTime();
+
+    let diff =
+        target - now;
+
+    if (diff <= 0) {
+        return "마감";
+    }
+
+    const second =
+        Math.floor(diff / 1000);
+
+    const days =
+        Math.floor(
+            second / 86400
+        );
+
+    const hours =
+        Math.floor(
+            (second % 86400) / 3600
+        );
+
+    const minutes =
+        Math.floor(
+            (second % 3600) / 60
+        );
+
+    const seconds =
+        second % 60;
+
+    return (
+        days + "일 " +
+        hours + "시간 " +
+        minutes + "분 " +
+        seconds + "초"
+    );
+
+}
+
+
+
+/*
+===============================================================
+상태 표시
+===============================================================
+*/
+
+function getStatus(item) {
+
+    if (item.type === "tba") {
+
+        return `
+            <span class="status status-tba">
+                일정 미공개
+            </span>
+        `;
+
+    }
+
+    if (item.type === "closed") {
+
+        return `
+            <span class="status status-closed">
+                마감
+            </span>
+        `;
+
+    }
+
+    if (
+        item.deadline &&
+        new Date(item.deadline) <= new Date()
+    ) {
+
+        return `
+            <span class="status status-closed">
+                마감
+            </span>
+        `;
+
+    }
+
+    return `
+        <span class="status status-upcoming">
+            제출 예정
+        </span>
+    `;
+
+}
+
+
+
+/*
+===============================================================
+테이블 출력
+===============================================================
+*/
+
+function renderTable(
+    filter = "all"
+) {
+
+    const tbody =
+        document.getElementById(
+            "deadline-table"
+        );
+
+    tbody.innerHTML = "";
+
+    const sorted =
+        sortDeadlines(deadlines);
+
+    sorted.forEach(item => {
+
+        if (
+            filter !== "all" &&
+            item.type !== filter
+        ) {
+            return;
+        }
+
+        const tr =
+            document.createElement("tr");
+
+        tr.className =
+            item.type;
+
+        const countdown =
+            item.type === "upcoming"
+                ? getCountdown(
+                    item.deadline
+                  )
+                : "-";
+
+
+        tr.innerHTML = `
+
+            <td>
+
+                <div class="conference">
+                    ${item.conference}
+                </div>
+
+                <div class="organization">
+                    ${item.organization}
+                </div>
+
+            </td>
+
+
+            <td>
+                ${item.cycle}
+
+                ${
+                    item.note
+                    ?
+                    `
+                    <div class="deadline-original">
+                        ${item.note}
+                    </div>
+                    `
+                    :
+                    ""
+                }
+
+            </td>
+
+
+            <td>
+
+                <div class="deadline-main">
+                    ${item.kst}
+                </div>
+
+            </td>
+
+
+            <td>
+
+                <div>
+                    ${item.original}
+                </div>
+
+            </td>
+
+
+            <td class="countdown">
+                ${countdown}
+            </td>
+
+
+            <td>
+                ${getStatus(item)}
+            </td>
+
+
+            <td>
+
+                <a
+                    href="${item.url}"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Official
+
+                </a>
+
+            </td>
+
+        `;
+
+        tbody.appendChild(tr);
+
+    });
+
+}
+
+
+
+/*
+===============================================================
+가장 가까운 deadline 찾기
+===============================================================
+*/
+
+function updateNextDeadline() {
+
+    const upcoming =
+        deadlines
+            .filter(item => {
+
+                if (!item.deadline) {
+                    return false;
+                }
+
+                return (
+                    new Date(item.deadline) >
+                    new Date()
+                );
+
+            })
+            .sort((a, b) => {
+
+                return (
+                    new Date(a.deadline) -
+                    new Date(b.deadline)
+                );
+
+            });
+
+
+    const title =
+        document.getElementById(
+            "next-conference"
+        );
+
+    const deadlineText =
+        document.getElementById(
+            "next-deadline"
+        );
+
+    const countdown =
+        document.getElementById(
+            "next-countdown"
+        );
+
+
+    if (upcoming.length === 0) {
+
+        title.textContent =
+            "현재 등록된 미래 deadline 없음";
+
+        deadlineText.textContent = "";
+
+        countdown.textContent = "";
+
+        return;
+
+    }
+
+
+    const next =
+        upcoming[0];
+
+
+    title.textContent =
+        next.conference +
+        " - " +
+        next.cycle;
+
+
+    deadlineText.textContent =
+        next.kst +
+        " KST";
+
+
+    countdown.textContent =
+        "남은 시간: " +
+        getCountdown(
+            next.deadline
+        );
+
+}
+
+
+
+/*
+===============================================================
+필터
+===============================================================
+*/
+
+document
+    .querySelectorAll(
+        ".filter-btn"
+    )
+    .forEach(button => {
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                document
+                    .querySelectorAll(
+                        ".filter-btn"
+                    )
+                    .forEach(btn => {
+                        btn.classList.remove(
+                            "active"
+                        );
+                    });
+
+
+                this.classList.add(
+                    "active"
+                );
+
+
+                renderTable(
+                    this.dataset.filter
+                );
+
+            }
+        );
+
+    });
+
+
+
+/*
+===============================================================
+초기 실행
+===============================================================
+*/
+
+renderTable();
+
+updateNextDeadline();
+
+
+
+/*
+===============================================================
+1초마다 countdown 갱신
+===============================================================
+*/
+
+setInterval(
+    () => {
+
+        const active =
+            document.querySelector(
+                ".filter-btn.active"
+            );
+
+        renderTable(
+            active
+                ? active.dataset.filter
+                : "all"
+        );
+
+        updateNextDeadline();
+
+    },
+    1000
+);
+
+</script>
+
+</body>
+</html>
