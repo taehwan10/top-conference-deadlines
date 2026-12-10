@@ -3,133 +3,690 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Systems Conference Deadlines - KST</title>
+
 <style>
-body{font-family:Arial,sans-serif;max-width:1200px;margin:40px auto;padding:0 20px;color:#222}
-h1{margin-bottom:5px}.description,.updated{color:#666;margin-bottom:22px}.updated{font-size:14px;line-height:1.6}
-.next-box{border:2px solid #333;padding:18px;margin-bottom:25px}.next-box-title{font-size:14px;color:#666;margin-bottom:5px}
-#next-conference{font-size:23px;font-weight:bold}#next-deadline,#next-countdown{margin-top:7px;font-size:18px}#next-countdown{color:#c0392b;font-weight:bold}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}.filters button{padding:8px 14px;cursor:pointer;border:1px solid #aaa;background:white;color:#222}.filters button.active{background:#333;color:white}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-bottom:25px}th,td{border:1px solid #bbb;padding:12px 10px;text-align:left;vertical-align:middle}th{background:#eee}
-tr.upcoming{background:#f4fff4}tr.closed{background:#f5f5f5;color:#777}tr.tba{background:#fffbea}
-.conference{font-size:18px;font-weight:bold;white-space:nowrap}.small{font-size:12px;color:#666;margin-top:5px;line-height:1.5}.countdown,.status{white-space:nowrap;font-weight:bold}.status.upcoming{color:green}.status.closed{color:#777}.status.tba{color:#9a5900}
-a{color:#0066cc}.notice{border:1px solid #ccc;background:#fafafa;padding:15px;line-height:1.7}.warning{color:#a45200}
-@media(max-width:800px){body{margin:20px auto;padding:0 12px}table{font-size:13px;min-width:740px}th,td{padding:8px 6px}.conference{font-size:15px}}
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    color: #222;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+.description,
+.updated {
+    color: #666;
+    margin-bottom: 22px;
+}
+
+.updated {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.next-box {
+    border: 2px solid #333;
+    padding: 18px;
+    margin-bottom: 25px;
+}
+
+.next-box-title {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+#next-conference {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+#next-deadline,
+#next-countdown {
+    margin-top: 7px;
+    font-size: 18px;
+}
+
+#next-countdown {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.filters button {
+    padding: 8px 14px;
+    cursor: pointer;
+    border: 1px solid #aaa;
+    background: white;
+    color: #222;
+}
+
+.filters button.active {
+    background: #333;
+    color: white;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+}
+
+th,
+td {
+    border: 1px solid #bbb;
+    padding: 12px 10px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #eee;
+}
+
+tr.upcoming {
+    background: #f4fff4;
+}
+
+tr.closed {
+    background: #f5f5f5;
+    color: #777;
+}
+
+tr.tba {
+    background: #fffbea;
+}
+
+.conference {
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.small {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.countdown,
+.status {
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.status.upcoming {
+    color: green;
+}
+
+.status.closed {
+    color: #777;
+}
+
+.status.tba {
+    color: #9a5900;
+}
+
+a {
+    color: #0066cc;
+}
+
+.notice {
+    border: 1px solid #ccc;
+    background: #fafafa;
+    padding: 15px;
+    line-height: 1.7;
+}
+
+.warning {
+    color: #a45200;
+}
+
+@media(max-width: 800px) {
+    body {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    table {
+        font-size: 13px;
+        min-width: 740px;
+    }
+
+    th,
+    td {
+        padding: 8px 6px;
+    }
+
+    .conference {
+        font-size: 15px;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <h1>Systems Conference Deadlines</h1>
-<div class="description">OSDI / SOSP / ATC / FAST / EuroSys 논문 제출 마감시간을 <strong>한국시간(KST, UTC+9)</strong> 기준으로 정리합니다.</div>
-<div id="updated" class="updated">자동 수집 데이터를 불러오는 중...</div>
+
+<div class="description">
+    OSDI / SOSP / ATC / FAST / EuroSys / HPDC
+    논문 제출 마감시간을
+    <strong>한국시간(KST, UTC+9)</strong>
+    기준으로 정리합니다.
+</div>
+
+<div id="updated" class="updated">
+    자동 수집 데이터를 불러오는 중...
+</div>
+
 <div class="next-box">
-  <div class="next-box-title">가장 가까운 제출 마감 (시각 확인 기준)</div>
-  <div id="next-conference">계산 중...</div>
-  <div id="next-deadline"></div>
-  <div id="next-countdown"></div>
+    <div class="next-box-title">
+        가장 가까운 제출 마감 (시각 확인 기준)
+    </div>
+
+    <div id="next-conference">
+        계산 중...
+    </div>
+
+    <div id="next-deadline"></div>
+    <div id="next-countdown"></div>
 </div>
+
 <div class="filters" aria-label="마감 상태 필터">
-  <button class="active" data-filter="all">전체</button>
-  <button data-filter="upcoming">제출 예정</button>
-  <button data-filter="tba">일정 미확인</button>
-  <button data-filter="closed">지난 마감</button>
+    <button class="active" data-filter="all">
+        전체
+    </button>
+
+    <button data-filter="upcoming">
+        제출 예정
+    </button>
+
+    <button data-filter="tba">
+        일정 미확인
+    </button>
+
+    <button data-filter="closed">
+        지난 마감
+    </button>
 </div>
+
 <div class="table-wrap">
-<table>
-<thead><tr><th>Conference</th><th>구분</th><th>한국시간 (KST)</th><th>원래 Deadline</th><th>남은 시간</th><th>상태</th><th>공식 CFP</th></tr></thead>
-<tbody id="deadline-table"></tbody>
-</table>
+    <table>
+        <thead>
+            <tr>
+                <th>Conference</th>
+                <th>구분</th>
+                <th>한국시간 (KST)</th>
+                <th>원래 Deadline</th>
+                <th>남은 시간</th>
+                <th>상태</th>
+                <th>공식 CFP</th>
+            </tr>
+        </thead>
+
+        <tbody id="deadline-table"></tbody>
+    </table>
 </div>
+
 <div class="notice">
-<strong>시간 변환 및 자동 수집 기준</strong><br>
-AoE는 UTC-12입니다. 23:59 AoE = 다음 날 20:59 KST입니다.<br>
-AoE 날짜만 명시된 경우 23:59로 가정하여 추정 표시합니다. 시간대가 없는 경우 KST를 임의로 계산하지 않습니다.<br>
-공식 CFP의 주소나 형식이 바뀌면 자동 확인에 실패할 수 있습니다. 마지막 확인 날짜가 표시된 기존 일정은 보존됩니다.<br>
-최종 제출 전에는 반드시 공식 CFP 및 제출 시스템에서 마감 시각을 확인하세요.<br>
-ATC는 2026년부터 ACM SIGOPS conference입니다.
+    <strong>시간 변환 및 자동 수집 기준</strong>
+    <br>
+
+    AoE는 UTC-12입니다.
+    23:59 AoE = 다음 날 20:59 KST입니다.
+    <br>
+
+    AoE 날짜만 명시된 경우 23:59로 가정하여
+    추정 표시합니다. 시간대가 없는 경우
+    KST를 임의로 계산하지 않습니다.
+    <br>
+
+    공식 CFP의 주소나 형식이 바뀌면
+    자동 확인에 실패할 수 있습니다.
+    마지막 확인 날짜가 표시된 기존 일정은 보존됩니다.
+    <br>
+
+    최종 제출 전에는 반드시 공식 CFP 및
+    제출 시스템에서 마감 시각을 확인하세요.
+    <br>
+
+    ATC는 2026년부터 ACM SIGOPS conference입니다.
 </div>
+
 <script>
 'use strict';
-let rows = [], filter = 'all', signature = '', loaded = false;
+
+let rows = [];
+let filter = 'all';
+let signature = '';
+let loaded = false;
+
 const $ = id => document.getElementById(id);
-const fmt = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-function format(value){return fmt.format(new Date(value)).replace(',', '');}
-function target(row){return row.deadline ? Date.parse(row.deadline) : NaN;}
-function status(row,now){
-  if(Number.isFinite(target(row))) return target(row)>now?'upcoming':'closed';
-  if(row.day && Date.parse(row.day+'T00:00:00Z')+3*86400000<now) return 'closed';
-  return 'tba';
+
+const fmt = new Intl.DateTimeFormat(
+    'sv-SE',
+    {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+    }
+);
+
+const organizers = {
+    OSDI: 'USENIX',
+    SOSP: 'ACM SIGOPS',
+    ATC: 'ACM SIGOPS',
+    FAST: 'USENIX',
+    EuroSys: 'ACM SIGOPS',
+    HPDC: 'ACM'
+};
+
+function format(value) {
+    return fmt.format(
+        new Date(value)
+    ).replace(',', '');
 }
-function countdown(time,now){
-  if(!Number.isFinite(time)) return '-';
-  let s=Math.ceil((time-now)/1000);
-  if(s<=0) return '마감';
-  const d=Math.floor(s/86400);s%=86400;
-  const h=Math.floor(s/3600);s%=3600;
-  return `${d}일 ${String(h).padStart(2,'0')}:${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+
+function target(row) {
+    return row.deadline
+        ? Date.parse(row.deadline)
+        : NaN;
 }
-function add(parent,tag,text,cls){
-  const el=document.createElement(tag);el.textContent=text;
-  if(cls)el.className=cls;parent.appendChild(el);return el;
+
+function status(row, now) {
+    if (Number.isFinite(target(row))) {
+        return target(row) > now
+            ? 'upcoming'
+            : 'closed';
+    }
+
+    if (
+        row.day &&
+        Date.parse(row.day + 'T00:00:00Z')
+        + 3 * 86400000 < now
+    ) {
+        return 'closed';
+    }
+
+    return 'tba';
 }
-function draw(now){
-  const order={upcoming:0,tba:1,closed:2};
-  const sorted=[...rows].sort((a,b)=>{
-    const sa=status(a,now),sb=status(b,now);
-    if(sa!==sb)return order[sa]-order[sb];
-    const ta=Number.isFinite(target(a))?target(a):Date.parse(a.day||'9999-12-31');
-    const tb=Number.isFinite(target(b))?target(b):Date.parse(b.day||'9999-12-31');
-    return (sa==='closed'?tb-ta:ta-tb)||a.name.localeCompare(b.name)||a.year-b.year||a.cycle.localeCompare(b.cycle);
-  });
-  const tbody=$('deadline-table');tbody.replaceChildren();
-  for(const r of sorted){
-    const state=status(r,now);if(filter!=='all'&&state!==filter)continue;
-    const tr=add(tbody,'tr','',state);
-    const conf=add(tr,'td','');add(conf,'div',`${r.name} ${r.year}`,'conference');
-    add(conf,'div',['OSDI','FAST'].includes(r.name)?'USENIX':'ACM SIGOPS','small');
-    add(tr,'td',r.cycle);
-    const kst=add(tr,'td',r.deadline?format(r.deadline):'미확인');
-    if(r.note)add(kst,'div',r.note,'small');
-    add(tr,'td',r.original||'-');
-    const cd=add(tr,'td',countdown(target(r),now),'countdown');if(r.deadline)cd.dataset.target=String(target(r));
-    add(tr,'td',state==='upcoming'?'제출 예정':state==='closed'?'마감':'일정 미확인',`status ${state}`);
-    const link=add(tr,'td','');
-    if(r.url && r.url.startsWith('https://')){const a=add(link,'a',r.day?'공식 CFP':'공식 사이트');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';}
-    if(r.verified)add(link,'div',`확인: ${r.verified}`,'small');
-    if(r.cached)add(link,'div','최근 자동 확인 실패 · 기존 일정','small warning');
-  }
-  if(!tbody.children.length){const tr=add(tbody,'tr','');const td=add(tr,'td','해당하는 일정이 없습니다.');td.colSpan=7;}
-  const next=sorted.find(r=>status(r,now)==='upcoming');
-  $('next-conference').textContent=next?`${next.name} ${next.year} · ${next.cycle}`:'예정된 마감일 없음';
-  $('next-deadline').textContent=next?`${format(next.deadline)} KST${next.note?' (추정)':''}`:'';
-  $('next-countdown').textContent=next?countdown(target(next),now):'';
-  $('next-countdown').dataset.target=next?String(target(next)):'';
+
+function countdown(time, now) {
+    if (!Number.isFinite(time)) {
+        return '-';
+    }
+
+    let s = Math.ceil((time - now) / 1000);
+
+    if (s <= 0) {
+        return '마감';
+    }
+
+    const d = Math.floor(s / 86400);
+    s %= 86400;
+
+    const h = Math.floor(s / 3600);
+    s %= 3600;
+
+    const hours = String(h).padStart(2, '0');
+    const minutes = String(
+        Math.floor(s / 60)
+    ).padStart(2, '0');
+    const seconds = String(
+        s % 60
+    ).padStart(2, '0');
+
+    return `${d}일 ${hours}:${minutes}:${seconds}`;
 }
-function tick(force=false){
-  if(!loaded)return;
-  const now=Date.now();const nextSignature=filter+'|'+rows.map(r=>status(r,now)).join('|');
-  if(force||nextSignature!==signature){signature=nextSignature;draw(now);}
-  document.querySelectorAll('[data-target]').forEach(el=>{if(el.dataset.target)el.textContent=countdown(Number(el.dataset.target),now);});
+
+function add(parent, tag, text, cls) {
+    const el = document.createElement(tag);
+
+    el.textContent = text;
+
+    if (cls) {
+        el.className = cls;
+    }
+
+    parent.appendChild(el);
+
+    return el;
 }
-for(const btn of document.querySelectorAll('.filters button'))btn.addEventListener('click',()=>{
-  filter=btn.dataset.filter;document.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('active',b===btn));tick(true);
-});
-async function load(){
-  try{
-    const response=await fetch('./deadlines.json',{cache:'no-store'});
-    if(!response.ok)throw new Error(`HTTP ${response.status}`);
-    const data=await response.json();if(!Array.isArray(data.deadlines))throw new Error('Invalid data');
-    rows=data.deadlines;loaded=true;
-    const age=Date.now()-Date.parse(data.updated_at);
-    $('updated').textContent=`마지막 자동 수집 시도: ${format(data.updated_at)} KST · 일정 확인 ${data.parsed_editions}/${data.checked_editions}개 학회/연도`;
-    if(age>48*3600000||data.parsed_editions===0)add($('updated'),'div','자동 갱신 상태를 GitHub Actions에서 확인해 주세요.','warning');
-    tick(true);
-  }catch(error){
-    $('updated').textContent='일정 데이터 로드 실패: GitHub Actions에서 업데이트를 실행해 주세요.';
-    if(!rows.length)$('next-conference').textContent='일정 데이터 없음';
-    console.error(error);
-  }
+
+function draw(now) {
+    const order = {
+        upcoming: 0,
+        tba: 1,
+        closed: 2
+    };
+
+    const sorted = [...rows].sort((a, b) => {
+        const sa = status(a, now);
+        const sb = status(b, now);
+
+        if (sa !== sb) {
+            return order[sa] - order[sb];
+        }
+
+        const ta = Number.isFinite(target(a))
+            ? target(a)
+            : Date.parse(a.day || '9999-12-31');
+
+        const tb = Number.isFinite(target(b))
+            ? target(b)
+            : Date.parse(b.day || '9999-12-31');
+
+        return (
+            (sa === 'closed' ? tb - ta : ta - tb)
+            || a.name.localeCompare(b.name)
+            || a.year - b.year
+            || a.cycle.localeCompare(b.cycle)
+        );
+    });
+
+    const tbody = $('deadline-table');
+
+    tbody.replaceChildren();
+
+    for (const r of sorted) {
+        const state = status(r, now);
+
+        if (
+            filter !== 'all'
+            && state !== filter
+        ) {
+            continue;
+        }
+
+        const tr = add(
+            tbody,
+            'tr',
+            '',
+            state
+        );
+
+        const conf = add(tr, 'td', '');
+
+        add(
+            conf,
+            'div',
+            `${r.name} ${r.year}`,
+            'conference'
+        );
+
+        add(
+            conf,
+            'div',
+            organizers[r.name] || 'ACM',
+            'small'
+        );
+
+        add(tr, 'td', r.cycle);
+
+        const kst = add(
+            tr,
+            'td',
+            r.deadline
+                ? format(r.deadline)
+                : '미확인'
+        );
+
+        if (r.note) {
+            add(
+                kst,
+                'div',
+                r.note,
+                'small'
+            );
+        }
+
+        add(
+            tr,
+            'td',
+            r.original || '-'
+        );
+
+        const cd = add(
+            tr,
+            'td',
+            countdown(target(r), now),
+            'countdown'
+        );
+
+        if (r.deadline) {
+            cd.dataset.target = String(
+                target(r)
+            );
+        }
+
+        add(
+            tr,
+            'td',
+            state === 'upcoming'
+                ? '제출 예정'
+                : state === 'closed'
+                    ? '마감'
+                    : '일정 미확인',
+            `status ${state}`
+        );
+
+        const link = add(tr, 'td', '');
+
+        if (
+            r.url &&
+            r.url.startsWith('https://')
+        ) {
+            const a = add(
+                link,
+                'a',
+                r.day
+                    ? '공식 CFP'
+                    : '공식 사이트'
+            );
+
+            a.href = r.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+        }
+
+        if (r.verified) {
+            add(
+                link,
+                'div',
+                `확인: ${r.verified}`,
+                'small'
+            );
+        }
+
+        if (r.cached) {
+            add(
+                link,
+                'div',
+                '최근 자동 확인 실패 · 기존 일정',
+                'small warning'
+            );
+        }
+    }
+
+    if (!tbody.children.length) {
+        const tr = add(tbody, 'tr', '');
+
+        const td = add(
+            tr,
+            'td',
+            '해당하는 일정이 없습니다.'
+        );
+
+        td.colSpan = 7;
+    }
+
+    const next = sorted.find(
+        r => status(r, now) === 'upcoming'
+    );
+
+    $('next-conference').textContent = next
+        ? `${next.name} ${next.year} · ${next.cycle}`
+        : '예정된 마감일 없음';
+
+    $('next-deadline').textContent = next
+        ? `${format(next.deadline)} KST${next.note ? ' (추정)' : ''}`
+        : '';
+
+    $('next-countdown').textContent = next
+        ? countdown(target(next), now)
+        : '';
+
+    $('next-countdown').dataset.target = next
+        ? String(target(next))
+        : '';
 }
-load();setInterval(()=>tick(),1000);setInterval(load,300000);
+
+function tick(force = false) {
+    if (!loaded) {
+        return;
+    }
+
+    const now = Date.now();
+
+    const nextSignature =
+        filter + '|' +
+        rows.map(
+            r => status(r, now)
+        ).join('|');
+
+    if (
+        force ||
+        nextSignature !== signature
+    ) {
+        signature = nextSignature;
+        draw(now);
+    }
+
+    document.querySelectorAll(
+        '[data-target]'
+    ).forEach(el => {
+        if (el.dataset.target) {
+            el.textContent = countdown(
+                Number(el.dataset.target),
+                now
+            );
+        }
+    });
+}
+
+for (
+    const btn of document.querySelectorAll(
+        '.filters button'
+    )
+) {
+    btn.addEventListener('click', () => {
+        filter = btn.dataset.filter;
+
+        document.querySelectorAll(
+            '.filters button'
+        ).forEach(b => {
+            b.classList.toggle(
+                'active',
+                b === btn
+            );
+        });
+
+        tick(true);
+    });
+}
+
+async function load() {
+    try {
+        const response = await fetch(
+            './deadlines.json',
+            {
+                cache: 'no-store'
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                `HTTP ${response.status}`
+            );
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.deadlines)) {
+            throw new Error('Invalid data');
+        }
+
+        rows = data.deadlines;
+        loaded = true;
+
+        const age =
+            Date.now() -
+            Date.parse(data.updated_at);
+
+        $('updated').textContent =
+            `마지막 자동 수집 시도: ${format(data.updated_at)} KST · 일정 확인 ${data.parsed_editions}/${data.checked_editions}개 학회/연도`;
+
+        if (
+            age > 48 * 3600000 ||
+            data.parsed_editions === 0
+        ) {
+            add(
+                $('updated'),
+                'div',
+                '자동 갱신 상태를 GitHub Actions에서 확인해 주세요.',
+                'warning'
+            );
+        }
+
+        tick(true);
+
+    } catch (error) {
+        $('updated').textContent =
+            '일정 데이터 로드 실패: GitHub Actions에서 업데이트를 실행해 주세요.';
+
+        if (!rows.length) {
+            $('next-conference').textContent =
+                '일정 데이터 없음';
+        }
+
+        console.error(error);
+    }
+}
+
+load();
+
+setInterval(
+    () => tick(),
+    1000
+);
+
+setInterval(
+    load,
+    300000
+);
 </script>
+
 </body>
 </html>
