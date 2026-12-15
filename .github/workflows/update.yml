@@ -1,9 +1,12 @@
+
 name: Update conference deadlines
 
 on:
   schedule:
     - cron: '17 0 * * *' # 09:17 KST
+
   workflow_dispatch:
+
   push:
     branches: [main]
     paths:
@@ -24,36 +27,64 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout repository
+        uses: actions/checkout@v6
         with:
           ref: main
-      - uses: actions/setup-python@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+
       - name: Collect official CFPs
         run: |
           python -m pip install 'beautifulsoup4==4.14.3'
           python update_deadlines.py
+
       - name: Save data for the next run
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add deadlines.json
+
           if ! git diff --cached --quiet; then
             git commit -m 'Update conference deadlines'
             git push origin HEAD:main
           fi
-      - uses: actions/configure-pages@v5
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
       - name: Prepare website
         run: |
           mkdir -p _site
           cp index.html deadlines.json _site/
-      - uses: actions/upload-pages-artifact@v4
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages
           path: _site
-      - uses: actions/deploy-pages@v4
+          retention-days: 1
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Wait for artifact availability
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
