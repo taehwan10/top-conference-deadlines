@@ -1,31 +1,85 @@
+
 import json
 import re
+
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
+
 from bs4 import BeautifulSoup
 
+
 FILE = Path(__file__).with_name('deadlines.json')
+
 KST = ZoneInfo('Asia/Seoul')
 AOE = timezone(timedelta(hours=-12))
 
-NAMES = ['OSDI', 'SOSP', 'ATC', 'FAST', 'EuroSys', 'HPDC']
-
-MONTH = r'Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?'
-
-DATE = rf'(?:\b(?:{MONTH})\.?\s+\d{{1,2}}(?:st|nd|rd|th)?[,]?\s+20\d{{2}}\b|\b\d{{1,2}}\s+(?:{MONTH})\.?[,]?\s+20\d{{2}}\b|\b20\d{{2}}-\d{{2}}-\d{{2}}\b)'
+NAMES = [
+    'OSDI',
+    'SOSP',
+    'ATC',
+    'FAST',
+    'EuroSys',
+    'HPDC'
+]
 
 FLAGS = re.I
 
+MONTH = (
+    r'Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|'
+    r'Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|'
+    r'Aug(?:ust)?|Sep(?:t(?:ember)?)?|'
+    r'Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?'
+)
+
+DATE = (
+    rf'(?:'
+    rf'\b(?:{MONTH})\.?\s+\d{{1,2}}'
+    rf'(?:st|nd|rd|th)?[,]?\s+20\d{{2}}\b'
+    rf'|\b\d{{1,2}}\s+(?:{MONTH})\.?[,]?\s+20\d{{2}}\b'
+    rf'|\b20\d{{2}}-\d{{2}}-\d{{2}}\b'
+    rf')'
+)
+
+WEEKDAY = (
+    r'(?:(?:Monday|Tuesday|Wednesday|Thursday|'
+    r'Friday|Saturday|Sunday),?\s*)?'
+)
+
+ZONE = (
+    r'AoE|Anywhere\s+on\s+Earth|UTC|GMT|'
+    r'EST|EDT|PST|PDT|ET|PT|CET|CEST|KST'
+)
+
+TIMEZONES = {
+    'AOE': AOE,
+    'UTC': timezone.utc,
+    'GMT': timezone.utc,
+    'EST': timezone(timedelta(hours=-5)),
+    'EDT': timezone(timedelta(hours=-4)),
+    'PST': timezone(timedelta(hours=-8)),
+    'PDT': timezone(timedelta(hours=-7)),
+    'ET': ZoneInfo('America/New_York'),
+    'PT': ZoneInfo('America/Los_Angeles'),
+    'CET': timezone(timedelta(hours=1)),
+    'CEST': timezone(timedelta(hours=2)),
+    'KST': KST
+}
+
+
+# ==================================================
+# Official CFP URLs
+# ==================================================
 
 def urls(name, year):
     yy = str(year)[-2:]
 
     if name in ('OSDI', 'FAST'):
         return [
-            f'https://www.usenix.org/conference/{name.lower()}{yy}/call-for-papers'
+            f'https://www.usenix.org/conference/'
+            f'{name.lower()}{yy}/call-for-papers'
         ]
 
     if name == 'EuroSys':
@@ -37,6 +91,7 @@ def urls(name, year):
     if name == 'ATC':
         return [
             f'https://atc.sigops.org/{year}/call-for-papers/',
+            f'https://atc.sigops.org/{year}/cfp.html',
             f'https://sigops.org/s/conferences/atc/{year}/cfp.html'
         ]
 
@@ -66,7 +121,10 @@ def landing(name):
 
 def cycles(name):
     if name == 'FAST':
-        return ['Spring - Paper', 'Fall - Paper']
+        return [
+            'Spring - Paper',
+            'Fall - Paper'
+        ]
 
     if name == 'EuroSys':
         return [
@@ -79,8 +137,15 @@ def cycles(name):
     if name == 'ATC':
         return ['Submission']
 
-    return ['Abstract', 'Full Paper']
+    return [
+        'Abstract',
+        'Full Paper'
+    ]
 
+
+# ==================================================
+# Date and timezone parsing
+# ==================================================
 
 def parse_date(value):
     value = re.sub(
@@ -91,6 +156,7 @@ def parse_date(value):
     )
 
     value = value.replace(',', '').replace('.', '')
+    value = re.sub(r'\s+', ' ', value).strip()
 
     if re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
         return date.fromisoformat(value)
@@ -106,30 +172,29 @@ def parse_date(value):
     ).date()
 
 
-def record(name, year, cycle, day, clock, zone, url, verified):
-    tz = {
-        'AOE': AOE,
-        'UTC': timezone.utc,
-        'GMT': timezone.utc,
-        'EST': timezone(timedelta(hours=-5)),
-        'EDT': timezone(timedelta(hours=-4)),
-        'PST': timezone(timedelta(hours=-8)),
-        'PDT': timezone(timedelta(hours=-7)),
-        'ET': ZoneInfo('America/New_York'),
-        'PT': ZoneInfo('America/Los_Angeles'),
-        'CET': timezone(timedelta(hours=1)),
-        'CEST': timezone(timedelta(hours=2)),
-        'KST': KST
-    }.get(zone)
+def make_event(
+    day,
+    clock,
+    zone,
+    url,
+    checked,
+    is_deadline=False
+):
+    tz = TIMEZONES.get(zone)
 
     original = ' '.join(
-        filter(None, [day.isoformat(), clock, zone])
+        filter(None, [
+            day.isoformat(),
+            clock,
+            zone
+        ])
     )
 
-    note = ''
     deadline = None
+    note = ''
 
-    if tz and (clock or zone == 'AOE'):
+    if tz and (clock or (is_deadline and zone == 'AOE')):
+
         if not clock:
             hour, minute = 23, 59
             note = 'AoE 날짜만 명시: 23:59 기준 추정'
@@ -140,6 +205,9 @@ def record(name, year, cycle, day, clock, zone, url, verified):
                 clock,
                 FLAGS
             )
+
+            if not m:
+                raise ValueError('Invalid clock')
 
             hour = int(m[1])
             minute = int(m[2])
@@ -161,89 +229,204 @@ def record(name, year, cycle, day, clock, zone, url, verified):
             tzinfo=tz
         ).astimezone(KST).isoformat()
 
-    else:
+    elif is_deadline:
         note = '정확한 마감 시각 또는 시간대 미확인'
 
-    return dict(
-        name=name,
-        year=year,
-        cycle=cycle,
-        original=original,
-        day=day.isoformat(),
-        deadline=deadline,
-        note=note,
-        url=url,
-        verified=verified
-    )
+    else:
+        note = '공식 날짜 (정확한 시각 미확인)'
+
+    return {
+        'day': day.isoformat(),
+        'original': original,
+        'deadline': deadline,
+        'note': note,
+        'url': url,
+        'verified': checked
+    }
 
 
-def extract(
+def record(
     name,
     year,
     cycle,
+    day,
+    clock,
+    zone,
+    url,
+    checked
+):
+    return {
+        'name': name,
+        'year': year,
+        'cycle': cycle,
+        **make_event(
+            day,
+            clock,
+            zone,
+            url,
+            checked,
+            is_deadline=True
+        )
+    }
+
+
+# ==================================================
+# CFP labels
+# ==================================================
+
+ABSTRACT_LABEL = (
+    r'(?:'
+    r'abstract registrations? due|'
+    r'deadline to register abstracts?|'
+    r'abstract(?: registration| submission)? deadline|'
+    r'paper titles? and abstracts? due|'
+    r'abstracts? due|'
+    r'abstract registration'
+    r')'
+)
+
+PAPER_LABEL = (
+    r'(?:'
+    r'complete paper submissions? due|'
+    r'full paper submissions? due|'
+    r'paper submissions? due|'
+    r'full paper(?: submission)? deadline|'
+    r'paper submission deadline|'
+    r'submission deadline|'
+    r'(?:full )?paper submission'
+    r')'
+)
+
+REVIEW_START_LABEL = (
+    r'(?:'
+    r'author responses? (?:period )?(?:begins|starts|opens)|'
+    r'(?:beginning|start) of (?:the )?author response period|'
+    r'reviews? available(?: for author response)?|'
+    r'reviews? released|'
+    r'review release date|'
+    r'rebuttal(?: period)? (?:begins|starts|opens)|'
+    r'author response start|'
+    r'rebuttal start(?: date)?'
+    r')'
+)
+
+REVIEW_END_LABEL = (
+    r'(?:'
+    r'author responses? (?:period )?(?:due|ends|deadline|closes)|'
+    r'end of (?:the )?author response period|'
+    r'rebuttal(?: period)? (?:due|ends|deadline|closes)|'
+    r'author response deadline|'
+    r'rebuttal end(?: date)?'
+    r')'
+)
+
+DECISION_LABEL = (
+    r'(?:'
+    r'final decision notification|'
+    r'notification of final decisions?|'
+    r'notification to authors|'
+    r'notification of acceptance(?:/rejection)?|'
+    r'author notification|'
+    r'acceptance notification|'
+    r'notification of (?:paper )?decisions?|'
+    r'paper acceptance notification|'
+    r'paper notification|'
+    r'notification of (?:paper )?acceptance/rejection|'
+    r'acceptance decisions? announced|'
+    r'final notification|'
+    r'final decisions?'
+    r')'
+)
+
+
+# ==================================================
+# Extract dates from CFP
+# ==================================================
+
+def extract_event(
     text,
     label,
+    year,
     url,
     checked,
     global_aoe=False,
-    date_first=False
+    date_first=False,
+    is_deadline=False
 ):
     if date_first:
-        m = re.search(
-            rf'(?P<date>{DATE})\s*{label}',
-            text,
-            FLAGS
+        pattern = (
+            rf'(?P<date>{DATE})'
+            rf'\s*[.,:\-–—]?\s*'
+            rf'(?:\(firm\)\s*)?'
+            rf'\b{label}\b'
         )
     else:
-        m = re.search(
-            rf'{label}\s*[:\-–—]?\s*(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s*)?(?P<date>{DATE})',
-            text,
-            FLAGS
+        pattern = (
+            rf'\b{label}\b'
+            rf'\s*[:\-–—]?\s*'
+            rf'{WEEKDAY}'
+            rf'(?P<date>{DATE})'
         )
 
-    if not m:
+    match = re.search(pattern, text, FLAGS)
+
+    if not match:
         return None
 
-    day = parse_date(m['date'])
+    day = parse_date(match['date'])
 
     if not year - 2 <= day.year <= year:
         return None
 
-    tail = text[m.end('date'):m.end('date') + 100]
+    tail = text[match.end():match.end() + 120]
 
     next_date = re.search(DATE, tail, FLAGS)
 
     if next_date:
         tail = tail[:next_date.start()]
 
-    if not date_first:
-        tail = re.split(
-            r'\b(?:author responses?|reviews? available|notification|camera.ready|final papers?|full paper submissions? due|complete paper submissions? due|submission deadline)\b',
-            tail,
-            maxsplit=1,
-            flags=FLAGS
-        )[0]
+    # Stop before a different event to avoid borrowing
+    # its timezone or timestamp.
+    tail = re.split(
+        r'\b(?:'
+        r'author responses?|'
+        r'reviews? available|'
+        r'rebuttal|'
+        r'notification|'
+        r'author notification|'
+        r'camera.ready|'
+        r'final papers?|'
+        r'full paper submissions? due|'
+        r'complete paper submissions? due|'
+        r'artifact submission'
+        r')\b',
+        tail,
+        maxsplit=1,
+        flags=FLAGS
+    )[0]
 
     tm = re.match(
-        r'\s*[,;\-–—(]?\s*(?:at\s+)?(\d{1,2}:\d{2}\s*(?:am|pm)?)',
+        r'\s*[,;\-–—(]?\s*(?:at\s+)?'
+        r'(\d{1,2}:\d{2}\s*(?:am|pm)?)',
         tail,
         FLAGS
     )
 
     clock = tm[1].strip() if tm else None
+    zone_tail = tail[tm.end():] if tm else tail
 
-    if clock:
-        zone_text = tail[tm.end():tm.end() + 30]
-    elif date_first:
-        zone_text = tail[:85]
+    if date_first:
+        zm = re.search(
+            rf'\b({ZONE})\b',
+            zone_tail[:80],
+            FLAGS
+        )
     else:
-        zone_text = tail[:28]
-
-    zm = re.search(
-        r'\b(AoE|Anywhere\s+on\s+Earth|UTC|GMT|EST|EDT|PST|PDT|ET|PT|CEST|CET|KST)\b',
-        zone_text,
-        FLAGS
-    )
+        zm = re.match(
+            rf'\s*[,;(]?\s*({ZONE})\b',
+            zone_tail,
+            FLAGS
+        )
 
     if zm:
         zone = (
@@ -254,17 +437,167 @@ def extract(
     else:
         zone = 'AOE' if global_aoe else None
 
-    return record(
-        name,
-        year,
-        cycle,
+    if (
+        is_deadline
+        and zone == 'AOE'
+        and re.search(r'\bend of day\b', tail, FLAGS)
+    ):
+        clock = clock or '23:59'
+
+    return make_event(
         day,
         clock,
         zone,
         url,
-        checked
+        checked,
+        is_deadline=is_deadline
     )
 
+
+def find_event(
+    text,
+    label,
+    year,
+    url,
+    checked,
+    global_aoe=False,
+    prefer_date_first=False,
+    is_deadline=False
+):
+    modes = (
+        [True, False]
+        if prefer_date_first
+        else [False, True]
+    )
+
+    for date_first in modes:
+        try:
+            event = extract_event(
+                text,
+                label,
+                year,
+                url,
+                checked,
+                global_aoe,
+                date_first,
+                is_deadline
+            )
+
+            if event:
+                return event
+
+        except (ValueError, IndexError) as error:
+            print(f'Invalid date: {error}')
+
+    return None
+
+
+# ==================================================
+# Rebuttal and acceptance notification
+# ==================================================
+
+def extract_review(
+    name,
+    year,
+    part,
+    submission_day,
+    url,
+    checked,
+    global_aoe=False,
+    prefer_date_first=False,
+    no_rebuttal=False
+):
+    review = {}
+
+    for kind, label in [
+        ('start', REVIEW_START_LABEL),
+        ('end', REVIEW_END_LABEL),
+        ('decision', DECISION_LABEL)
+    ]:
+        event = find_event(
+            part,
+            label,
+            year,
+            url,
+            checked,
+            global_aoe,
+            prefer_date_first,
+            is_deadline=(kind == 'end')
+        )
+
+        if event and event['day'] >= submission_day:
+            review[kind] = event
+
+    # Support a rebuttal period written as a date range.
+    if not review.get('start') or not review.get('end'):
+        range_match = re.search(
+            rf'\b(?:rebuttal|author response)'
+            rf'\s+period\s*[:\-–—]?\s*'
+            rf'{WEEKDAY}(?P<start>{DATE})'
+            rf'\s*(?:to|through|[-–—])\s*'
+            rf'{WEEKDAY}(?P<end>{DATE})',
+            part,
+            FLAGS
+        )
+
+        if range_match:
+            try:
+                start_day = parse_date(range_match['start'])
+                end_day = parse_date(range_match['end'])
+
+                if (
+                    year - 2 <= start_day.year <= year
+                    and year - 2 <= end_day.year <= year
+                    and submission_day <= start_day.isoformat()
+                    and start_day <= end_day
+                ):
+                    if not review.get('start'):
+                        review['start'] = make_event(
+                            start_day,
+                            None,
+                            'AOE' if global_aoe else None,
+                            url,
+                            checked
+                        )
+
+                    if not review.get('end'):
+                        review['end'] = make_event(
+                            end_day,
+                            None,
+                            'AOE' if global_aoe else None,
+                            url,
+                            checked,
+                            is_deadline=True
+                        )
+
+            except ValueError:
+                pass
+
+    if no_rebuttal and not (
+        review.get('start') or review.get('end')
+    ):
+        review['not_offered'] = True
+
+    # Reject inconsistent chronology.
+    ordered = [
+        review[k]['day']
+        for k in ('start', 'end', 'decision')
+        if k in review
+    ]
+
+    if ordered != sorted(ordered):
+        print(
+            f'Invalid review chronology: '
+            f'{name} {year}'
+        )
+        return {}
+
+    return review
+
+
+# ==================================================
+# Parse conference CFP
+# ==================================================
 
 def parse(name, year, text, url, checked):
     text = re.sub(r'\s+', ' ', text).strip()
@@ -278,11 +611,25 @@ def parse(name, year, text, url, checked):
     )
 
     if not re.search(
-        rf"\b{re.escape(name)}\s*['-]?(?:{year}|{year % 100:02})\b",
+        rf"\b{re.escape(name)}\s*['-]?"
+        rf"(?:{year}|{year % 100:02})\b",
         text[:1800],
         FLAGS
     ):
         return []
+
+    # Detect an explicitly absent rebuttal phase.
+    no_rebuttal = bool(re.search(
+        r'\b(?:'
+        r'does not employ a review rebuttal phase|'
+        r'there will be no rebuttal(?: period| phase)?|'
+        r'no author response period|'
+        r'removes the author response period|'
+        r'no rebuttal phase'
+        r')\b',
+        text,
+        FLAGS
+    ))
 
     section = re.search(
         r'\bimportant dates\b',
@@ -290,17 +637,28 @@ def parse(name, year, text, url, checked):
         FLAGS
     )
 
-    text = text[section.end():] if section else text
+    if section:
+        text = text[section.end():].strip()
 
     text = re.split(
-        r'\b(?:Overview|Submission Instructions|Submission Criteria|Anonymity|New for \w+)\b',
+        r'\b(?:'
+        r'Overview|'
+        r'Submission Instructions|'
+        r'Submission Criteria|'
+        r'Paper Submission Categories|'
+        r'Submission Guidelines|'
+        r'Anonymity|'
+        r'New for ATC'
+        r')\b',
         text,
         maxsplit=1,
         flags=FLAGS
     )[0]
 
     aoe_match = re.search(
-        r'\ball (?:submission times|(?:submission )?deadlines)\s+(?:are|will be)\s+(?:anywhere on earth|aoe)',
+        r'\ball (?:submission times|(?:submission )?deadlines)'
+        r'\s+(?:are|will be)\s+'
+        r'(?:anywhere on earth|aoe)',
         text,
         FLAGS
     )
@@ -308,43 +666,66 @@ def parse(name, year, text, url, checked):
     aoe = bool(
         aoe_match and not re.search(
             r'where indicated',
-            text[aoe_match.end():aoe_match.end() + 35],
+            text[aoe_match.end():aoe_match.end() + 40],
             FLAGS
         )
     )
 
-    abstract = r'(?:abstract registrations? due|deadline to register abstracts?|abstract(?: registration| submission)? deadline|paper titles? and abstracts? due|abstracts? due)'
-
-    paper = r'(?:complete paper submissions? due|full paper submissions? due|paper submissions? due|full paper(?: submission)? deadline|paper submission deadline|submission deadline)'
+    if name == 'HPDC':
+        aoe = aoe or bool(re.match(
+            r'\s*(?:AoE|Anywhere on Earth)\b',
+            text,
+            FLAGS
+        ))
 
     rows = []
 
-    def add(cycle, part, label, first=False):
-        try:
-            row = extract(
+    def add(cycle, part, label, date_first=False):
+        event = find_event(
+            part,
+            label,
+            year,
+            url,
+            checked,
+            aoe,
+            date_first,
+            is_deadline=True
+        )
+
+        if not event:
+            return
+
+        row = {
+            'name': name,
+            'year': year,
+            'cycle': cycle,
+            **event
+        }
+
+        # Review dates belong to the full-paper row,
+        # not the abstract registration row.
+        if not cycle.endswith('Abstract'):
+            row['review'] = extract_review(
                 name,
                 year,
-                cycle,
                 part,
-                label,
+                row['day'],
                 url,
                 checked,
                 aoe,
-                first
+                date_first,
+                no_rebuttal
             )
 
-            if row:
-                rows.append(row)
+        rows.append(row)
 
-        except (ValueError, IndexError) as error:
-            print(
-                f'Invalid date: {name} {year} '
-                f'{cycle}: {error}'
-            )
-
+    # FAST and EuroSys have separate submission cycles.
     if name in ('FAST', 'EuroSys'):
+
         markers = list(re.finditer(
-            r'\b(Spring|Fall)\s+(?:submission\s+)?(?:deadline|cycle)\s*:?\s*',
+            r'\b(Spring|Fall)\s+'
+            r'(?:submission\s+)?'
+            r'(?:deadline|cycle)\s*:?\s*',
             text,
             FLAGS
         ))
@@ -363,88 +744,67 @@ def parse(name, year, text, url, checked):
                 add(
                     f'{season} - Paper',
                     part,
-                    paper
+                    PAPER_LABEL
                 )
+
             else:
                 add(
                     f'{season} - Abstract',
                     part,
-                    abstract
+                    ABSTRACT_LABEL
                 )
 
                 add(
                     f'{season} - Full Paper',
                     part,
-                    paper
+                    PAPER_LABEL
                 )
 
     elif name == 'ATC':
-        add('Submission', text, paper)
-
-        if not rows:
-            add(
-                'Submission',
-                text,
-                r'Submission deadline',
-                True
-            )
-
-    elif name == 'HPDC':
-        # HPDC Important Dates section uses AoE.
-        aoe = aoe or bool(
-            re.match(
-                r'\s*(?:AoE|Anywhere on Earth)\b',
-                text,
-                FLAGS
-            )
+        add(
+            'Submission',
+            text,
+            PAPER_LABEL,
+            date_first=True
         )
 
-        # Example:
-        # January 11, 2027. Abstract registration
+    elif name == 'HPDC':
         add(
             'Abstract',
             text,
-            r'\.?\s*Abstract registration\b',
-            True
+            ABSTRACT_LABEL,
+            date_first=True
         )
 
-        # Supports both 2026 and 2027 CFP formats.
         add(
             'Full Paper',
             text,
-            r'\.?\s*(?:\(firm\)\s*)?Paper submission\b',
-            True
+            PAPER_LABEL,
+            date_first=True
         )
 
-        # Fallback for label-first CFP formats.
-        if not any(
-            r['cycle'] == 'Abstract'
-            for r in rows
-        ):
-            add(
-                'Abstract',
-                text,
-                r'Abstract registration(?: deadline)?'
-            )
-
-        if not any(
-            r['cycle'] == 'Full Paper'
-            for r in rows
-        ):
-            add(
-                'Full Paper',
-                text,
-                r'(?:Full )?Paper submission(?: deadline)?'
-            )
-
     else:
-        add('Abstract', text, abstract)
-        add('Full Paper', text, paper)
+        add(
+            'Abstract',
+            text,
+            ABSTRACT_LABEL
+        )
 
-    return list(
-        {r['cycle']: r for r in rows}.values()
-    )
+        add(
+            'Full Paper',
+            text,
+            PAPER_LABEL
+        )
 
+    return list({
+        row['cycle']: row
+        for row in rows
+    }.values())
+
+
+# ==================================================
+# Collect official conference webpages
+# ==================================================
 
 def collect(name, year, checked):
     for url in urls(name, year):
@@ -453,23 +813,24 @@ def collect(name, year, checked):
                 url,
                 headers={
                     'User-Agent':
-                        'ConferenceDeadlineTracker/1.0 (public CFP reader)'
+                        'ConferenceDeadlineTracker/2.0 '
+                        '(public CFP reader)'
                 }
             )
 
-            with urlopen(req, timeout=10) as response:
+            with urlopen(req, timeout=15) as response:
                 soup = BeautifulSoup(
                     response.read(3_000_000),
                     'html.parser'
                 )
 
             for node in soup.select(
-                'script, style, noscript, nav, footer, del, s, strike'
+                'script, style, noscript, nav, footer'
             ):
-                # Keep completed deadlines.
-                if node.name not in ('del', 's', 'strike'):
-                    node.decompose()
+                node.decompose()
 
+            # Keep crossed-out dates so that completed
+            # submission and review schedules remain visible.
             text = soup.get_text(' ', strip=True)
 
             rows = parse(
@@ -481,10 +842,18 @@ def collect(name, year, checked):
             )
 
             if rows:
+                review_count = sum(
+                    bool(row.get('review'))
+                    for row in rows
+                )
+
                 print(
                     f'{name} {year}: '
-                    f'{len(rows)} deadlines from {url}'
+                    f'{len(rows)} submission dates, '
+                    f'{review_count} review schedules '
+                    f'from {url}'
                 )
+
                 return rows
 
         except Exception as error:
@@ -500,9 +869,9 @@ def collect(name, year, checked):
     return []
 
 
-# Verified fallback deadlines.
-# Existing conferences: 2026-11-27
-# HPDC: 2026-12-10
+# ==================================================
+# Existing verified submission fallback dates
+# ==================================================
 
 SEED = [
     ('OSDI', 2027, 'Abstract',
@@ -551,7 +920,7 @@ SEED = [
      '2027-01-11', None, 'AOE'),
 
     ('HPDC', 2027, 'Full Paper',
-     '2027-01-18', None, 'AOE'),
+     '2027-01-18', None, 'AOE')
 ]
 
 
@@ -583,40 +952,120 @@ def seed_rows():
     ]
 
 
+# ==================================================
+# Preserve previously verified review schedules
+# ==================================================
+
+def merge_review(previous, current):
+    previous = previous or {}
+
+    old = previous.get('review', {})
+    new = current.get('review', {})
+
+    # Avoid reusing a previous review schedule
+    # when the submission date has changed.
+    if previous.get('day') != current.get('day'):
+        return new
+
+    merged = {}
+
+    for kind in ('start', 'end', 'decision'):
+
+        if kind in ('start', 'end') and new.get('not_offered'):
+            continue
+
+        if kind in new:
+            event = new[kind]
+
+            old_event = old.get(kind)
+
+            if (
+                old_event
+                and old_event.get('day') == event.get('day')
+                and old_event.get('deadline')
+                and not event.get('deadline')
+            ):
+                merged[kind] = {
+                    **old_event,
+                    'cached': True
+                }
+            else:
+                merged[kind] = event
+
+        elif kind in old:
+            merged[kind] = {
+                **old[kind],
+                'cached': True
+            }
+
+    if not (
+        merged.get('start')
+        or merged.get('end')
+    ):
+        if new.get('not_offered') or old.get('not_offered'):
+            merged['not_offered'] = True
+
+    ordered = [
+        merged[k]['day']
+        for k in ('start', 'end', 'decision')
+        if k in merged
+    ]
+
+    if ordered != sorted(ordered):
+        return new
+
+    return merged
+
+
+# ==================================================
+# Main update
+# ==================================================
+
 def main():
     now = datetime.now(KST)
     checked = now.date().isoformat()
 
     rows = {
-        key(r): r
-        for r in seed_rows()
+        key(row): row
+        for row in seed_rows()
     }
 
+    # Load previously verified submission/review dates.
     if FILE.exists():
         existing = json.loads(
             FILE.read_text(encoding='utf-8')
         )
 
-        for row in existing['deadlines']:
+        for row in existing.get('deadlines', []):
             if row.get('day'):
                 rows[key(row)] = row
 
     jobs = [
-        (n, y)
-        for n in NAMES
-        for y in range(now.year, now.year + 3)
+        (name, year)
+        for name in NAMES
+        for year in range(now.year, now.year + 3)
     ]
 
     results = {}
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         futures = {
-            pool.submit(collect, n, y, checked): (n, y)
-            for n, y in jobs
+            pool.submit(
+                collect,
+                name,
+                year,
+                checked
+            ): (name, year)
+            for name, year in jobs
         }
 
         for future, job in futures.items():
-            results[job] = future.result()
+            try:
+                results[job] = future.result()
+
+            except Exception as error:
+                print(f'{job}: {error}')
+                results[job] = []
 
     success = set()
 
@@ -625,14 +1074,23 @@ def main():
             k = key(row)
             previous = rows.get(k)
 
-            # Preserve a known deadline if the timezone
-            # cannot be determined during a later crawl.
+            if not row['cycle'].endswith('Abstract'):
+                row['review'] = merge_review(
+                    previous,
+                    row
+                )
+
+            # Retain the previous exact submission
+            # timestamp if a new crawl loses the timezone.
             if (
                 previous
                 and previous.get('deadline')
                 and not row.get('deadline')
                 and previous['day'] == row['day']
             ):
+                if not row['cycle'].endswith('Abstract'):
+                    previous['review'] = row.get('review', {})
+
                 continue
 
             rows[k] = row
@@ -644,65 +1102,80 @@ def main():
             and k not in success
         )
 
-    # Display unannounced deadlines for the next edition.
+        if row['cached']:
+            for event in row.get('review', {}).values():
+                if (
+                    isinstance(event, dict)
+                    and event.get('verified') != checked
+                ):
+                    event['cached'] = True
 
-    for n in NAMES:
-        y = max(now.year, 2027)
+    # Add placeholders for unpublished future CFPs.
+    for name in NAMES:
+        year = max(now.year, 2027)
 
         if (
-            (n, y) in results
-            or any(k[:2] == (n, y) for k in rows)
+            (name, year) in results
+            or any(
+                k[:2] == (name, year)
+                for k in rows
+            )
         ):
             known = [
-                r for r in rows.values()
-                if r['name'] == n
-                and r['year'] == y
+                row
+                for row in rows.values()
+                if row['name'] == name
+                and row['year'] == year
             ]
 
             if (
                 known
+                and len(known) >= len(cycles(name))
                 and all(
-                    r['day'] < checked
+                    row['day'] < checked
                     and (
-                        not r['deadline']
+                        not row['deadline']
                         or datetime.fromisoformat(
-                            r['deadline']
+                            row['deadline']
                         ) < now
                     )
-                    for r in known
+                    for row in known
                 )
-                and len(known) >= len(cycles(n))
             ):
-                y += 1
+                year += 1
 
-            for c in cycles(n):
-                if (n, y, c) not in rows:
-                    rows[(n, y, c)] = dict(
-                        name=n,
-                        year=y,
-                        cycle=c,
-                        day=None,
-                        deadline=None,
-                        original='일정 미확인',
-                        note='CFP 미공개 또는 자동 수집 불가',
-                        url=landing(n),
-                        verified=None,
-                        cached=False
-                    )
+            for cycle in cycles(name):
+                k = (name, year, cycle)
 
-    data = dict(
-        updated_at=now.isoformat(
+                if k not in rows:
+                    rows[k] = {
+                        'name': name,
+                        'year': year,
+                        'cycle': cycle,
+                        'day': None,
+                        'deadline': None,
+                        'original': '일정 미확인',
+                        'note': 'CFP 미공개 또는 자동 수집 불가',
+                        'url': landing(name),
+                        'verified': None,
+                        'cached': False,
+                        'review': {}
+                    }
+
+    data = {
+        'updated_at': now.isoformat(
             timespec='seconds'
         ),
-        checked_editions=len(jobs),
-        parsed_editions=sum(
-            bool(r) for r in results.values()
+        'checked_editions': len(jobs),
+        'parsed_editions': sum(
+            bool(found)
+            for found in results.values()
         ),
-        deadlines=sorted(
+        'deadlines': sorted(
             rows.values(),
             key=key
         )
-    )
+    }
 
     temporary = FILE.with_suffix('.tmp')
 
@@ -716,6 +1189,10 @@ def main():
     )
 
     temporary.replace(FILE)
+
+    print(
+        f'Updated {len(data["deadlines"])} rows'
+    )
 
 
 if __name__ == '__main__':
