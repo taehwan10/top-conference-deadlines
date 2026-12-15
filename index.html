@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -9,7 +10,7 @@
 <style>
 body {
     font-family: Arial, sans-serif;
-    max-width: 1200px;
+    max-width: 1600px;
     margin: 40px auto;
     padding: 0 20px;
     color: #222;
@@ -19,15 +20,14 @@ h1 {
     margin-bottom: 5px;
 }
 
-.description,
-.updated {
+.description, .updated {
     color: #666;
     margin-bottom: 22px;
+    line-height: 1.6;
 }
 
 .updated {
     font-size: 14px;
-    line-height: 1.6;
 }
 
 .next-box {
@@ -47,8 +47,7 @@ h1 {
     font-weight: bold;
 }
 
-#next-deadline,
-#next-countdown {
+#next-deadline, #next-countdown {
     margin-top: 7px;
     font-size: 18px;
 }
@@ -88,8 +87,7 @@ table {
     margin-bottom: 25px;
 }
 
-th,
-td {
+th, td {
     border: 1px solid #bbb;
     padding: 12px 10px;
     text-align: left;
@@ -98,6 +96,7 @@ td {
 
 th {
     background: #eee;
+    white-space: nowrap;
 }
 
 tr.upcoming {
@@ -126,8 +125,7 @@ tr.tba {
     line-height: 1.5;
 }
 
-.countdown,
-.status {
+.countdown, .status {
     white-space: nowrap;
     font-weight: bold;
 }
@@ -142,6 +140,44 @@ tr.tba {
 
 .status.tba {
     color: #9a5900;
+}
+
+.rebuttal-cell {
+    min-width: 180px;
+    font-size: 14px;
+}
+
+.decision-cell {
+    min-width: 150px;
+    font-size: 14px;
+}
+
+.event-date {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.event-future {
+    color: #2457a7;
+}
+
+.event-active {
+    color: #a45200;
+}
+
+.event-past {
+    color: #777;
+}
+
+.event-unknown {
+    color: #999;
+    font-weight: normal;
+}
+
+.event-divider {
+    margin: 7px 0;
+    border: 0;
+    border-top: 1px solid #ddd;
 }
 
 a {
@@ -167,11 +203,10 @@ a {
 
     table {
         font-size: 13px;
-        min-width: 740px;
+        min-width: 1200px;
     }
 
-    th,
-    td {
+    th, td {
         padding: 8px 6px;
     }
 
@@ -188,9 +223,10 @@ a {
 
 <div class="description">
     OSDI / SOSP / ATC / FAST / EuroSys / HPDC
-    논문 제출 마감시간을
-    <strong>한국시간(KST, UTC+9)</strong>
-    기준으로 정리합니다.
+    <br>
+    Submission · Rebuttal · Acceptance Notification
+    <br>
+    <strong>한국시간(KST, UTC+9)</strong> 기준
 </div>
 
 <div id="updated" class="updated">
@@ -199,33 +235,21 @@ a {
 
 <div class="next-box">
     <div class="next-box-title">
-        가장 가까운 제출 마감 (시각 확인 기준)
+        가장 가까운 논문 제출 마감
     </div>
 
-    <div id="next-conference">
-        계산 중...
-    </div>
-
+    <div id="next-conference">계산 중...</div>
     <div id="next-deadline"></div>
     <div id="next-countdown"></div>
 </div>
 
-<div class="filters" aria-label="마감 상태 필터">
-    <button class="active" data-filter="all">
-        전체
-    </button>
-
-    <button data-filter="upcoming">
-        제출 예정
-    </button>
-
-    <button data-filter="tba">
-        일정 미확인
-    </button>
-
-    <button data-filter="closed">
-        지난 마감
-    </button>
+<div class="filters" aria-label="일정 필터">
+    <button class="active" data-filter="all">전체</button>
+    <button data-filter="upcoming">제출 예정</button>
+    <button data-filter="rebuttal">Rebuttal 예정/진행 중</button>
+    <button data-filter="decision">결과 발표 예정</button>
+    <button data-filter="tba">일정 미확인</button>
+    <button data-filter="closed">지난 마감</button>
 </div>
 
 <div class="table-wrap">
@@ -234,10 +258,12 @@ a {
             <tr>
                 <th>Conference</th>
                 <th>구분</th>
-                <th>한국시간 (KST)</th>
+                <th>제출 마감 (KST)</th>
                 <th>원래 Deadline</th>
                 <th>남은 시간</th>
-                <th>상태</th>
+                <th>Rebuttal 기간</th>
+                <th>Accept / Reject 발표</th>
+                <th>제출 상태</th>
                 <th>공식 CFP</th>
             </tr>
         </thead>
@@ -249,26 +275,24 @@ a {
 <div class="notice">
     <strong>시간 변환 및 자동 수집 기준</strong>
     <br>
-
     AoE는 UTC-12입니다.
     23:59 AoE = 다음 날 20:59 KST입니다.
     <br>
-
-    AoE 날짜만 명시된 경우 23:59로 가정하여
-    추정 표시합니다. 시간대가 없는 경우
-    KST를 임의로 계산하지 않습니다.
+    날짜만 명시된 AoE 마감은 23:59 기준으로 추정합니다.
     <br>
-
-    공식 CFP의 주소나 형식이 바뀌면
-    자동 확인에 실패할 수 있습니다.
-    마지막 확인 날짜가 표시된 기존 일정은 보존됩니다.
+    리뷰 공개일 및 결과 발표일에 정확한 시각이 없으면
+    공식 CFP 날짜를 그대로 표시합니다.
     <br>
-
-    최종 제출 전에는 반드시 공식 CFP 및
-    제출 시스템에서 마감 시각을 확인하세요.
+    Rebuttal 일정이 공개되지 않은 경우 미확인으로 표시합니다.
+    Abstract 등록 행에는 심사 일정을 중복 표시하지 않습니다.
     <br>
-
-    ATC는 2026년부터 ACM SIGOPS conference입니다.
+    Accept / Reject 발표일은 해당 심사 차수의 논문 결과 통보일입니다.
+    조건부 채택이나 수정 후 재심사가 있을 수 있습니다.
+    <br>
+    공식 CFP 변경으로 자동 수집에 실패할 경우
+    이전에 확인된 일정을 보존합니다.
+    <br>
+    반드시 공식 CFP 및 제출 시스템에서 최종 일정을 확인하세요.
 </div>
 
 <script>
@@ -281,18 +305,15 @@ let loaded = false;
 
 const $ = id => document.getElementById(id);
 
-const fmt = new Intl.DateTimeFormat(
-    'sv-SE',
-    {
-        timeZone: 'Asia/Seoul',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23'
-    }
-);
+const fmt = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+});
 
 const organizers = {
     OSDI: 'USENIX',
@@ -304,22 +325,16 @@ const organizers = {
 };
 
 function format(value) {
-    return fmt.format(
-        new Date(value)
-    ).replace(',', '');
+    return fmt.format(new Date(value)).replace(',', '');
 }
 
 function target(row) {
-    return row.deadline
-        ? Date.parse(row.deadline)
-        : NaN;
+    return row.deadline ? Date.parse(row.deadline) : NaN;
 }
 
 function status(row, now) {
     if (Number.isFinite(target(row))) {
-        return target(row) > now
-            ? 'upcoming'
-            : 'closed';
+        return target(row) > now ? 'upcoming' : 'closed';
     }
 
     if (
@@ -334,15 +349,11 @@ function status(row, now) {
 }
 
 function countdown(time, now) {
-    if (!Number.isFinite(time)) {
-        return '-';
-    }
+    if (!Number.isFinite(time)) return '-';
 
     let s = Math.ceil((time - now) / 1000);
 
-    if (s <= 0) {
-        return '마감';
-    }
+    if (s <= 0) return '마감';
 
     const d = Math.floor(s / 86400);
     s %= 86400;
@@ -350,15 +361,12 @@ function countdown(time, now) {
     const h = Math.floor(s / 3600);
     s %= 3600;
 
-    const hours = String(h).padStart(2, '0');
-    const minutes = String(
-        Math.floor(s / 60)
-    ).padStart(2, '0');
-    const seconds = String(
-        s % 60
-    ).padStart(2, '0');
+    const m = Math.floor(s / 60);
+    s %= 60;
 
-    return `${d}일 ${hours}:${minutes}:${seconds}`;
+    const pad = n => String(n).padStart(2, '0');
+
+    return `${d}일 ${pad(h)}:${pad(m)}:${pad(s)}`;
 }
 
 function add(parent, tag, text, cls) {
@@ -366,13 +374,152 @@ function add(parent, tag, text, cls) {
 
     el.textContent = text;
 
-    if (cls) {
-        el.className = cls;
-    }
+    if (cls) el.className = cls;
 
     parent.appendChild(el);
-
     return el;
+}
+
+function eventPending(event, now) {
+    if (!event) return false;
+
+    if (event.deadline) {
+        return Date.parse(event.deadline) > now;
+    }
+
+    return event.day >= format(now).slice(0, 10);
+}
+
+function rebuttalPending(row, now) {
+    const review = row.review || {};
+
+    return eventPending(review.start, now)
+        || eventPending(review.end, now);
+}
+
+function decisionPending(row, now) {
+    return eventPending(
+        (row.review || {}).decision,
+        now
+    );
+}
+
+function drawEvent(parent, label, event, now) {
+    if (label) {
+        add(parent, 'div', label, 'small');
+    }
+
+    if (!event) {
+        add(parent, 'div', '미확인', 'event-unknown');
+        return;
+    }
+
+    const value = event.deadline
+        ? `${format(event.deadline)} KST`
+        : `${event.original || event.day} (CFP 날짜)`;
+
+    const cls = eventPending(event, now)
+        ? 'event-date event-future'
+        : 'event-date event-past';
+
+    add(parent, 'div', value, cls);
+
+    if (event.deadline) {
+        add(parent, 'div', event.original, 'small');
+    }
+
+    if (event.note) {
+        add(parent, 'div', event.note, 'small');
+    }
+
+    if (
+        event.deadline &&
+        Date.parse(event.deadline) > now
+    ) {
+        const cd = add(
+            parent,
+            'div',
+            countdown(Date.parse(event.deadline), now),
+            'small event-future'
+        );
+
+        cd.dataset.target = String(
+            Date.parse(event.deadline)
+        );
+    }
+
+    if (event.cached) {
+        add(
+            parent,
+            'div',
+            `기존 확인: ${event.verified || '-'}`,
+            'small warning'
+        );
+    }
+
+    if (event.url && event.url.startsWith('https://')) {
+        const a = add(parent, 'a', '출처', 'small');
+        a.href = event.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+    }
+}
+
+function drawReview(tr, row, now) {
+    const rebuttal = add(tr, 'td', '', 'rebuttal-cell');
+    const decision = add(tr, 'td', '', 'decision-cell');
+
+    if (row.cycle.endsWith('Abstract')) {
+        rebuttal.textContent = '-';
+        decision.textContent = '-';
+        return;
+    }
+
+    const review = row.review || {};
+
+    if (review.not_offered) {
+        add(rebuttal, 'div', '없음 (공식 CFP)', 'small');
+    } else if (!review.start && !review.end) {
+        add(rebuttal, 'div', '미확인', 'event-unknown');
+    } else {
+        drawEvent(rebuttal, '시작일', review.start, now);
+
+        add(rebuttal, 'hr', '', 'event-divider');
+
+        drawEvent(rebuttal, '종료일', review.end, now);
+
+        if (
+            review.start &&
+            review.end &&
+            review.start.deadline &&
+            review.end.deadline &&
+            Date.parse(review.start.deadline) <= now &&
+            Date.parse(review.end.deadline) > now
+        ) {
+            add(
+                rebuttal,
+                'div',
+                'Rebuttal 진행 중',
+                'small event-active'
+            );
+        }
+    }
+
+    drawEvent(decision, '', review.decision, now);
+}
+
+function matchesFilter(row, now) {
+    if (filter === 'all') return true;
+
+    if (filter === 'rebuttal') {
+        return rebuttalPending(row, now);
+    }
+
+    if (filter === 'decision') {
+        return decisionPending(row, now);
+    }
+
+    return status(row, now) === filter;
 }
 
 function draw(now) {
@@ -407,66 +554,32 @@ function draw(now) {
     });
 
     const tbody = $('deadline-table');
-
     tbody.replaceChildren();
 
     for (const r of sorted) {
+        if (!matchesFilter(r, now)) continue;
+
         const state = status(r, now);
-
-        if (
-            filter !== 'all'
-            && state !== filter
-        ) {
-            continue;
-        }
-
-        const tr = add(
-            tbody,
-            'tr',
-            '',
-            state
-        );
+        const tr = add(tbody, 'tr', '', state);
 
         const conf = add(tr, 'td', '');
 
-        add(
-            conf,
-            'div',
-            `${r.name} ${r.year}`,
-            'conference'
-        );
-
-        add(
-            conf,
-            'div',
-            organizers[r.name] || 'ACM',
-            'small'
-        );
+        add(conf, 'div', `${r.name} ${r.year}`, 'conference');
+        add(conf, 'div', organizers[r.name] || 'ACM', 'small');
 
         add(tr, 'td', r.cycle);
 
         const kst = add(
             tr,
             'td',
-            r.deadline
-                ? format(r.deadline)
-                : '미확인'
+            r.deadline ? format(r.deadline) : '미확인'
         );
 
         if (r.note) {
-            add(
-                kst,
-                'div',
-                r.note,
-                'small'
-            );
+            add(kst, 'div', r.note, 'small');
         }
 
-        add(
-            tr,
-            'td',
-            r.original || '-'
-        );
+        add(tr, 'td', r.original || '-');
 
         const cd = add(
             tr,
@@ -476,10 +589,10 @@ function draw(now) {
         );
 
         if (r.deadline) {
-            cd.dataset.target = String(
-                target(r)
-            );
+            cd.dataset.target = String(target(r));
         }
+
+        drawReview(tr, r, now);
 
         add(
             tr,
@@ -494,16 +607,11 @@ function draw(now) {
 
         const link = add(tr, 'td', '');
 
-        if (
-            r.url &&
-            r.url.startsWith('https://')
-        ) {
+        if (r.url && r.url.startsWith('https://')) {
             const a = add(
                 link,
                 'a',
-                r.day
-                    ? '공식 CFP'
-                    : '공식 사이트'
+                r.day ? '공식 CFP' : '공식 사이트'
             );
 
             a.href = r.url;
@@ -532,14 +640,8 @@ function draw(now) {
 
     if (!tbody.children.length) {
         const tr = add(tbody, 'tr', '');
-
-        const td = add(
-            tr,
-            'td',
-            '해당하는 일정이 없습니다.'
-        );
-
-        td.colSpan = 7;
+        const td = add(tr, 'td', '해당하는 일정이 없습니다.');
+        td.colSpan = 9;
     }
 
     const next = sorted.find(
@@ -564,29 +666,27 @@ function draw(now) {
 }
 
 function tick(force = false) {
-    if (!loaded) {
-        return;
-    }
+    if (!loaded) return;
 
     const now = Date.now();
 
-    const nextSignature =
-        filter + '|' +
-        rows.map(
-            r => status(r, now)
-        ).join('|');
+    const nextSignature = filter + '|' + rows.map(r => {
+        const review = r.review || {};
 
-    if (
-        force ||
-        nextSignature !== signature
-    ) {
+        return [
+            status(r, now),
+            eventPending(review.start, now),
+            eventPending(review.end, now),
+            eventPending(review.decision, now)
+        ].join(':');
+    }).join('|');
+
+    if (force || nextSignature !== signature) {
         signature = nextSignature;
         draw(now);
     }
 
-    document.querySelectorAll(
-        '[data-target]'
-    ).forEach(el => {
+    document.querySelectorAll('[data-target]').forEach(el => {
         if (el.dataset.target) {
             el.textContent = countdown(
                 Number(el.dataset.target),
@@ -596,40 +696,26 @@ function tick(force = false) {
     });
 }
 
-for (
-    const btn of document.querySelectorAll(
-        '.filters button'
-    )
-) {
+document.querySelectorAll('.filters button').forEach(btn => {
     btn.addEventListener('click', () => {
         filter = btn.dataset.filter;
 
-        document.querySelectorAll(
-            '.filters button'
-        ).forEach(b => {
-            b.classList.toggle(
-                'active',
-                b === btn
-            );
+        document.querySelectorAll('.filters button').forEach(b => {
+            b.classList.toggle('active', b === btn);
         });
 
         tick(true);
     });
-}
+});
 
 async function load() {
     try {
-        const response = await fetch(
-            './deadlines.json',
-            {
-                cache: 'no-store'
-            }
-        );
+        const response = await fetch('./deadlines.json', {
+            cache: 'no-store'
+        });
 
         if (!response.ok) {
-            throw new Error(
-                `HTTP ${response.status}`
-            );
+            throw new Error(`HTTP ${response.status}`);
         }
 
         const data = await response.json();
@@ -641,21 +727,23 @@ async function load() {
         rows = data.deadlines;
         loaded = true;
 
-        const age =
-            Date.now() -
-            Date.parse(data.updated_at);
+        const age = Date.now() - Date.parse(data.updated_at);
+
+        const reviewCount = rows.filter(r => {
+            const review = r.review || {};
+            return review.start || review.end || review.decision;
+        }).length;
 
         $('updated').textContent =
-            `마지막 자동 수집 시도: ${format(data.updated_at)} KST · 일정 확인 ${data.parsed_editions}/${data.checked_editions}개 학회/연도`;
+            `마지막 자동 수집: ${format(data.updated_at)} KST`
+            + ` · 일정 확인 ${data.parsed_editions}/${data.checked_editions}개 학회/연도`
+            + ` · 심사 일정 확인 ${reviewCount}개 제출 차수`;
 
-        if (
-            age > 48 * 3600000 ||
-            data.parsed_editions === 0
-        ) {
+        if (age > 48 * 3600000 || data.parsed_editions === 0) {
             add(
                 $('updated'),
                 'div',
-                '자동 갱신 상태를 GitHub Actions에서 확인해 주세요.',
+                'GitHub Actions 자동 갱신 상태를 확인해 주세요.',
                 'warning'
             );
         }
@@ -667,8 +755,7 @@ async function load() {
             '일정 데이터 로드 실패: GitHub Actions에서 업데이트를 실행해 주세요.';
 
         if (!rows.length) {
-            $('next-conference').textContent =
-                '일정 데이터 없음';
+            $('next-conference').textContent = '일정 데이터 없음';
         }
 
         console.error(error);
@@ -677,15 +764,8 @@ async function load() {
 
 load();
 
-setInterval(
-    () => tick(),
-    1000
-);
-
-setInterval(
-    load,
-    300000
-);
+setInterval(() => tick(), 1000);
+setInterval(load, 300000);
 </script>
 
 </body>
