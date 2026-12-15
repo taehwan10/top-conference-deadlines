@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T23:49:01+09:00",
+  "updated_at": "2026-12-15T23:49:31+09:00",
   "checked_editions": 18,
   "parsed_editions": 11,
   "deadlines": [
@@ -19,20 +19,46 @@
       "name": "ATC",
       "year": 2027,
       "cycle": "Submission",
-      "original": "2027-01-19 AOE",
       "day": "2027-01-19",
+      "original": "2027-01-19 AOE",
       "deadline": "2027-01-20T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://atc.sigops.org/2027/call-for-papers/",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2027-04-03",
+          "original": "2027-04-03",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://atc.sigops.org/2027/call-for-papers/",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2027-04-05",
+          "original": "2027-04-05 23:59 AOE",
+          "deadline": "2027-04-06T20:59:00+09:00",
+          "note": "",
+          "url": "https://atc.sigops.org/2027/call-for-papers/",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2027-04-27",
+          "original": "2027-04-27",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://atc.sigops.org/2027/call-for-papers/",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
       "name": "EuroSys",
       "year": 2026,
       "cycle": "Fall - Abstract",
-      "original": "2025-09-18 AOE",
       "day": "2025-09-18",
+      "original": "2025-09-18 AOE",
       "deadline": "2025-09-19T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://2026.eurosys.org/cfp",
@@ -43,20 +69,46 @@
       "name": "EuroSys",
       "year": 2026,
       "cycle": "Fall - Full Paper",
-      "original": "2025-09-25 AOE",
       "day": "2025-09-25",
+      "original": "2025-09-25 AOE",
       "deadline": "2025-09-26T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://2026.eurosys.org/cfp",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2026-01-07",
+          "original": "2026-01-07 AOE",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://2026.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2026-01-09",
+          "original": "2026-01-09 AOE",
+          "deadline": "2026-01-10T20:59:00+09:00",
+          "note": "AoE 날짜만 명시: 23:59 기준 추정",
+          "url": "https://2026.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2026-01-30",
+          "original": "2026-01-30 AOE",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://2026.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
       "name": "EuroSys",
       "year": 2026,
       "cycle": "Spring - Abstract",
-      "original": "2025-05-08 AOE",
       "day": "2025-05-08",
+      "original": "2025-05-08 AOE",
       "deadline": "2025-05-09T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://2026.eurosys.org/cfp",
@@ -67,20 +119,46 @@
       "name": "EuroSys",
       "year": 2026,
       "cycle": "Spring - Full Paper",
-      "original": "2025-05-15 AOE",
       "day": "2025-05-15",
+      "original": "2025-05-15 AOE",
       "deadline": "2025-05-16T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://2026.eurosys.org/cfp",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2025-07-30",
+          "original": "2025-07-30 AOE",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://2026.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2025-08-04",
+          "original": "2025-08-04 AOE",
+          "deadline": "2025-08-05T20:59:00+09:00",
+          "note": "AoE 날짜만 명시: 23:59 기준 추정",
+          "url": "https://2026.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2025-08-22",
+          "original": "2025-08-22 AOE",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://2026.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
       "name": "EuroSys",
       "year": 2027,
       "cycle": "Fall - Abstract",
-      "original": "2026-09-17 AOE",
       "day": "2026-09-17",
+      "original": "2026-09-17 AOE",
       "deadline": "2026-09-18T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://2027.eurosys.org/cfp",
@@ -91,20 +169,46 @@
       "name": "EuroSys",
       "year": 2027,
       "cycle": "Fall - Full Paper",
-      "original": "2026-09-24 AOE",
       "day": "2026-09-24",
+      "original": "2026-09-24 AOE",
       "deadline": "2026-09-25T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://2027.eurosys.org/cfp",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2027-01-06",
+          "original": "2027-01-06 AOE",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://2027.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2027-01-08",
+          "original": "2027-01-08 AOE",
+          "deadline": "2027-01-09T20:59:00+09:00",
+          "note": "AoE 날짜만 명시: 23:59 기준 추정",
+          "url": "https://2027.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2027-01-29",
+          "original": "2027-01-29 AOE",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://2027.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
       "name": "EuroSys",
       "year": 2027,
       "cycle": "Spring - Abstract",
-      "original": "2026-05-07 AOE",
       "day": "2026-05-07",
+      "original": "2026-05-07 AOE",
       "deadline": "2026-05-08T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://2027.eurosys.org/cfp",
@@ -115,12 +219,38 @@
       "name": "EuroSys",
       "year": 2027,
       "cycle": "Spring - Full Paper",
-      "original": "2026-05-14 AOE",
       "day": "2026-05-14",
+      "original": "2026-05-14 AOE",
       "deadline": "2026-05-15T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://2027.eurosys.org/cfp",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2026-07-29",
+          "original": "2026-07-29 AOE",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://2027.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2026-07-31",
+          "original": "2026-07-31 AOE",
+          "deadline": "2026-08-01T20:59:00+09:00",
+          "note": "AoE 날짜만 명시: 23:59 기준 추정",
+          "url": "https://2027.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2026-08-21",
+          "original": "2026-08-21 AOE",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://2027.eurosys.org/cfp",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
@@ -133,7 +263,8 @@
       "note": "CFP 미공개 또는 자동 수집 불가",
       "url": "https://www.eurosys.org/",
       "verified": null,
-      "cached": false
+      "cached": false,
+      "review": {}
     },
     {
       "name": "EuroSys",
@@ -145,7 +276,8 @@
       "note": "CFP 미공개 또는 자동 수집 불가",
       "url": "https://www.eurosys.org/",
       "verified": null,
-      "cached": false
+      "cached": false,
+      "review": {}
     },
     {
       "name": "EuroSys",
@@ -157,7 +289,8 @@
       "note": "CFP 미공개 또는 자동 수집 불가",
       "url": "https://www.eurosys.org/",
       "verified": null,
-      "cached": false
+      "cached": false,
+      "review": {}
     },
     {
       "name": "EuroSys",
@@ -169,86 +302,243 @@
       "note": "CFP 미공개 또는 자동 수집 불가",
       "url": "https://www.eurosys.org/",
       "verified": null,
-      "cached": false
+      "cached": false,
+      "review": {}
     },
     {
       "name": "FAST",
       "year": 2026,
       "cycle": "Fall - Paper",
-      "original": "2025-09-16 23:59 AOE",
       "day": "2025-09-16",
+      "original": "2025-09-16 23:59 AOE",
       "deadline": "2025-09-17T20:59:00+09:00",
       "note": "",
       "url": "https://www.usenix.org/conference/fast26/call-for-papers",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2025-11-18",
+          "original": "2025-11-18",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast26/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2025-11-20",
+          "original": "2025-11-20 23:59 AOE",
+          "deadline": "2025-11-21T20:59:00+09:00",
+          "note": "",
+          "url": "https://www.usenix.org/conference/fast26/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2025-12-08",
+          "original": "2025-12-08",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast26/call-for-papers",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
       "name": "FAST",
       "year": 2026,
       "cycle": "Spring - Paper",
-      "original": "2025-03-18 23:59 AOE",
       "day": "2025-03-18",
+      "original": "2025-03-18 23:59 AOE",
       "deadline": "2025-03-19T20:59:00+09:00",
       "note": "",
       "url": "https://www.usenix.org/conference/fast26/call-for-papers",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2025-05-20",
+          "original": "2025-05-20",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast26/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2025-05-22",
+          "original": "2025-05-22 23:59 AOE",
+          "deadline": "2025-05-23T20:59:00+09:00",
+          "note": "",
+          "url": "https://www.usenix.org/conference/fast26/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2025-06-05",
+          "original": "2025-06-05",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast26/call-for-papers",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
       "name": "FAST",
       "year": 2027,
       "cycle": "Fall - Paper",
-      "original": "2026-09-15 23:59 AOE",
       "day": "2026-09-15",
+      "original": "2026-09-15 23:59 AOE",
       "deadline": "2026-09-16T20:59:00+09:00",
       "note": "",
       "url": "https://www.usenix.org/conference/fast27/call-for-papers",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2026-11-17",
+          "original": "2026-11-17",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast27/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2026-11-19",
+          "original": "2026-11-19 23:59 AOE",
+          "deadline": "2026-11-20T20:59:00+09:00",
+          "note": "",
+          "url": "https://www.usenix.org/conference/fast27/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2026-12-08",
+          "original": "2026-12-08",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast27/call-for-papers",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
       "name": "FAST",
       "year": 2027,
       "cycle": "Spring - Paper",
-      "original": "2026-03-17 23:59 AOE",
       "day": "2026-03-17",
+      "original": "2026-03-17 23:59 AOE",
       "deadline": "2026-03-18T20:59:00+09:00",
       "note": "",
       "url": "https://www.usenix.org/conference/fast27/call-for-papers",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2026-05-18",
+          "original": "2026-05-18",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast27/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2026-05-20",
+          "original": "2026-05-20 23:59 AOE",
+          "deadline": "2026-05-21T20:59:00+09:00",
+          "note": "",
+          "url": "https://www.usenix.org/conference/fast27/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2026-06-04",
+          "original": "2026-06-04",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast27/call-for-papers",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
       "name": "FAST",
       "year": 2028,
       "cycle": "Fall - Paper",
-      "original": "2027-09-07 23:59 AOE",
       "day": "2027-09-07",
+      "original": "2027-09-07 23:59 AOE",
       "deadline": "2027-09-08T20:59:00+09:00",
       "note": "",
       "url": "https://www.usenix.org/conference/fast28/call-for-papers",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2027-11-15",
+          "original": "2027-11-15",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast28/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2027-11-17",
+          "original": "2027-11-17 23:59 AOE",
+          "deadline": "2027-11-18T20:59:00+09:00",
+          "note": "",
+          "url": "https://www.usenix.org/conference/fast28/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2027-12-07",
+          "original": "2027-12-07",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast28/call-for-papers",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
       "name": "FAST",
       "year": 2028,
       "cycle": "Spring - Paper",
-      "original": "2027-03-16 23:59 AOE",
       "day": "2027-03-16",
+      "original": "2027-03-16 23:59 AOE",
       "deadline": "2027-03-17T20:59:00+09:00",
       "note": "",
       "url": "https://www.usenix.org/conference/fast28/call-for-papers",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2027-05-17",
+          "original": "2027-05-17",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast28/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2027-05-19",
+          "original": "2027-05-19 23:59 AOE",
+          "deadline": "2027-05-20T20:59:00+09:00",
+          "note": "",
+          "url": "https://www.usenix.org/conference/fast28/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2027-06-03",
+          "original": "2027-06-03",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/fast28/call-for-papers",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
       "name": "HPDC",
       "year": 2026,
       "cycle": "Abstract",
-      "original": "2026-01-29 AOE",
       "day": "2026-01-29",
+      "original": "2026-01-29 AOE",
       "deadline": "2026-01-30T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://hpdc.sci.utah.edu/2026/calls-cfp.html",
@@ -259,20 +549,30 @@
       "name": "HPDC",
       "year": 2026,
       "cycle": "Full Paper",
-      "original": "2026-02-05 AOE",
       "day": "2026-02-05",
+      "original": "2026-02-05 AOE",
       "deadline": "2026-02-06T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://hpdc.sci.utah.edu/2026/calls-cfp.html",
       "verified": "2026-12-15",
+      "review": {
+        "decision": {
+          "day": "2026-03-31",
+          "original": "2026-03-31 AOE",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://hpdc.sci.utah.edu/2026/calls-cfp.html",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
       "name": "HPDC",
       "year": 2027,
       "cycle": "Abstract",
-      "original": "2027-01-11 AOE",
       "day": "2027-01-11",
+      "original": "2027-01-11 AOE",
       "deadline": "2027-01-12T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://hpdc.sci.utah.edu/2027/calls-cfp.html",
@@ -283,20 +583,31 @@
       "name": "HPDC",
       "year": 2027,
       "cycle": "Full Paper",
-      "original": "2027-01-18 AOE",
       "day": "2027-01-18",
+      "original": "2027-01-18 AOE",
       "deadline": "2027-01-19T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://hpdc.sci.utah.edu/2027/calls-cfp.html",
       "verified": "2026-12-15",
+      "review": {
+        "decision": {
+          "day": "2027-03-30",
+          "original": "2027-03-30 AOE",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://hpdc.sci.utah.edu/2027/calls-cfp.html",
+          "verified": "2026-12-15"
+        },
+        "not_offered": true
+      },
       "cached": false
     },
     {
       "name": "OSDI",
       "year": 2026,
       "cycle": "Abstract",
-      "original": "2025-12-04 5:59 pm EST",
       "day": "2025-12-04",
+      "original": "2025-12-04 5:59 pm EST",
       "deadline": "2025-12-05T07:59:00+09:00",
       "note": "",
       "url": "https://www.usenix.org/conference/osdi26/call-for-papers",
@@ -307,20 +618,31 @@
       "name": "OSDI",
       "year": 2026,
       "cycle": "Full Paper",
-      "original": "2025-12-11 5:59 pm EST",
       "day": "2025-12-11",
+      "original": "2025-12-11 5:59 pm EST",
       "deadline": "2025-12-12T07:59:00+09:00",
       "note": "",
       "url": "https://www.usenix.org/conference/osdi26/call-for-papers",
       "verified": "2026-12-15",
+      "review": {
+        "decision": {
+          "day": "2026-03-26",
+          "original": "2026-03-26",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/osdi26/call-for-papers",
+          "verified": "2026-12-15"
+        },
+        "not_offered": true
+      },
       "cached": false
     },
     {
       "name": "OSDI",
       "year": 2027,
       "cycle": "Abstract",
-      "original": "2026-12-01 5:59 pm EST",
       "day": "2026-12-01",
+      "original": "2026-12-01 5:59 pm EST",
       "deadline": "2026-12-02T07:59:00+09:00",
       "note": "",
       "url": "https://www.usenix.org/conference/osdi27/call-for-papers",
@@ -331,12 +653,22 @@
       "name": "OSDI",
       "year": 2027,
       "cycle": "Full Paper",
-      "original": "2026-12-08 5:59 pm EST",
       "day": "2026-12-08",
+      "original": "2026-12-08 5:59 pm EST",
       "deadline": "2026-12-09T07:59:00+09:00",
       "note": "",
       "url": "https://www.usenix.org/conference/osdi27/call-for-papers",
       "verified": "2026-12-15",
+      "review": {
+        "decision": {
+          "day": "2027-03-16",
+          "original": "2027-03-16",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://www.usenix.org/conference/osdi27/call-for-papers",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
@@ -349,7 +681,8 @@
       "note": "CFP 미공개 또는 자동 수집 불가",
       "url": "https://www.usenix.org/conferences",
       "verified": null,
-      "cached": false
+      "cached": false,
+      "review": {}
     },
     {
       "name": "OSDI",
@@ -361,14 +694,15 @@
       "note": "CFP 미공개 또는 자동 수집 불가",
       "url": "https://www.usenix.org/conferences",
       "verified": null,
-      "cached": false
+      "cached": false,
+      "review": {}
     },
     {
       "name": "SOSP",
       "year": 2026,
       "cycle": "Abstract",
-      "original": "2026-03-26 AOE",
       "day": "2026-03-26",
+      "original": "2026-03-26 AOE",
       "deadline": "2026-03-27T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://sigops.org/s/conferences/sosp/2026/cfp.html",
@@ -379,12 +713,38 @@
       "name": "SOSP",
       "year": 2026,
       "cycle": "Full Paper",
-      "original": "2026-04-01 AOE",
       "day": "2026-04-01",
+      "original": "2026-04-01 AOE",
       "deadline": "2026-04-02T20:59:00+09:00",
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://sigops.org/s/conferences/sosp/2026/cfp.html",
       "verified": "2026-12-15",
+      "review": {
+        "start": {
+          "day": "2026-06-22",
+          "original": "2026-06-22",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://sigops.org/s/conferences/sosp/2026/cfp.html",
+          "verified": "2026-12-15"
+        },
+        "end": {
+          "day": "2026-06-24",
+          "original": "2026-06-24",
+          "deadline": null,
+          "note": "정확한 마감 시각 또는 시간대 미확인",
+          "url": "https://sigops.org/s/conferences/sosp/2026/cfp.html",
+          "verified": "2026-12-15"
+        },
+        "decision": {
+          "day": "2026-07-03",
+          "original": "2026-07-03",
+          "deadline": null,
+          "note": "공식 날짜 (정확한 시각 미확인)",
+          "url": "https://sigops.org/s/conferences/sosp/2026/cfp.html",
+          "verified": "2026-12-15"
+        }
+      },
       "cached": false
     },
     {
@@ -397,7 +757,8 @@
       "note": "CFP 미공개 또는 자동 수집 불가",
       "url": "https://sosp.org/",
       "verified": null,
-      "cached": false
+      "cached": false,
+      "review": {}
     },
     {
       "name": "SOSP",
@@ -409,7 +770,8 @@
       "note": "CFP 미공개 또는 자동 수집 불가",
       "url": "https://sosp.org/",
       "verified": null,
-      "cached": false
+      "cached": false,
+      "review": {}
     }
   ]
 }
