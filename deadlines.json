@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-15T23:49:48+09:00",
+  "updated_at": "2026-12-15T23:51:31+09:00",
   "checked_editions": 18,
-  "parsed_editions": 11,
+  "parsed_editions": 9,
   "deadlines": [
     {
       "name": "ATC",
@@ -51,7 +51,7 @@
           "verified": "2026-12-15"
         }
       },
-      "cached": false
+      "cached": true
     },
     {
       "name": "EuroSys",
@@ -707,7 +707,7 @@
       "note": "AoE 날짜만 명시: 23:59 기준 추정",
       "url": "https://sigops.org/s/conferences/sosp/2026/cfp.html",
       "verified": "2026-12-15",
-      "cached": false
+      "cached": true
     },
     {
       "name": "SOSP",
@@ -745,7 +745,7 @@
           "verified": "2026-12-15"
         }
       },
-      "cached": false
+      "cached": true
     },
     {
       "name": "SOSP",
